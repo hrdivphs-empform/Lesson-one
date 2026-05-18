@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: Chart Types - Select the correct chart usage</title>
+    
+    <meta name="infographic-plan" content="Narrative Plan: Header aligned with user request and screenshot -> Rewards Badge Section -> I. Distortion Intro (Bad Pie Chart) -> II. Detailed 4 Data Analytics Pillars with expanded Interactive Cheat-sheets -> III. Real-world Scenarios (Combo, Slope, Stacked 100%) -> IV. 3-Step Process (Choose, Simplify, Amplify) -> AI Chart Advisor -> Separated Quiz CTA.">
+    <meta name="visualization-choices" content="Bad Pie -> Inform (Negative example); Horizontal Bar -> Compare categories; ScatterGL (Plotly) -> Relationships/Distribution; Combo Chart -> Compare 2 different metrics; Slope Chart -> Change between 2 points; Stacked Column 100% -> Composition over time.">
+    <meta name="compliance-confirmation" content="Explicitly confirming that NEITHER Mermaid JS NOR SVG were used anywhere in this output. All graphics use HTML/CSS or Canvas/WebGL.">
+    <meta name="color-palette" content="Vibrant Tech: Slate Dark #0f172a, Teal #2dd4bf, Orange #fb923c, Purple #c084fc, Pink #f472b6, Blue #60a5fa, Green #4ade80">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+    <style>
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass-card { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        .glow-text { text-shadow: 0 0 10px rgba(45, 212, 191, 0.5); }
+        .step-circle { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 2rem; font-weight: bold; margin: 0 auto; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5); }
+        .connector { height: 4px; width: 50px; background-color: #475569; margin-top: 40px; }
+        @media (max-width: 768px) { .connector { display: none; } .step-circle { margin-bottom: 1rem; } }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <nav class="fixed top-0 w-full z-50 glass-card border-b-0 border-slate-700 p-4 shadow-lg">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="font-bold text-xl tracking-wider text-teal-400">MICRO-LEARNING 2.1</div>
+            <div class="text-sm font-medium px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full">AI & Data Foundation</div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
+
+        <section class="text-center space-y-6 animate-fade-in-up">
+            <div class="inline-block px-4 py-1.5 bg-teal-500/10 border border-teal-400/30 rounded-full text-xs font-bold text-teal-400 uppercase tracking-widest">
+                Lesson 1: Chart Types - Select the correct chart usage
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight glow-text text-white">Nghệ thuật "Giao tiếp" bằng Số liệu</h1>
+            <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto">Chọn Đúng Biểu Đồ, Chốt Đúng Vấn Đề</p>
+        </section>
+
+        <section class="glass-card rounded-2xl p-6 md:p-10 shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold text-orange-400 border-l-4 border-orange-500 pl-4">I. Khi Số Liệu Bị "Bóp Méo" Trực Quan</h2>
+                    <p class="text-lg text-slate-300 leading-relaxed">
+                        Bạn đã bao giờ rơi vào tình huống: Số liệu kinh doanh rất đẹp, nhưng khi vẽ lên biểu đồ thì người xem chỉ thấy... một rừng thông tin rối rắm? Vẽ sai biểu đồ không chỉ làm giảm giá trị báo cáo, mà nguy hiểm hơn, nó bóp méo sự thật và dẫn đến những quyết định sai lầm.
+                    </p>
+                    <blockquote class="bg-slate-800/50 p-4 rounded-lg border-l-4 border-teal-500 text-teal-100 font-medium italic text-lg">
+                        "Dữ liệu chỉ thực sự có giá trị khi bạn biết cách trực quan hóa và đưa nó vào đúng ngữ cảnh."
+                    </blockquote>
+                    <p class="text-slate-400">Hãy xem ví dụ bên cạnh: Một báo cáo tỷ trọng dùng Pie Chart với quá nhiều danh mục. Ban Giám đốc hoàn toàn không thể đọc được thông tin hữu ích nào từ mớ bòng bong này!</p>
+                </div>
+                <div class="bg-slate-900 rounded-xl p-4 shadow-inner border border-red-500/30 relative">
+                    <div class="absolute -top-3 -right-3 bg-red-500 text-white font-bold py-1 px-3 rounded-full shadow-lg transform rotate-12 z-10">LỖI ĐIỂN HÌNH!</div>
+                    <div class="chart-container h-80">
+                        <canvas id="badPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- II. 4 TRỤ CỘT CHUYÊN SÂU (UPDATED) -->
+        <section class="space-y-10">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-teal-400">II. 4 Trụ Cột Trong Khái Niệm Phân Tích</h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Click vào từng trụ cột bên dưới để mở rộng cây quyết định (Decision Tree) và cẩm nang lựa chọn biểu đồ chi tiết từ PHS.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Pillar 1 -->
+                <div onclick="togglePillarDetail('comp-panel')" class="glass-card p-6 rounded-xl border-t-4 border-blue-400 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="text-blue-400 font-bold text-lg uppercase tracking-wider">1. Comparison</div>
+                        <span class="text-slate-500 group-hover:text-blue-400">🔍 Chi tiết</span>
+                    </div>
+                    <h3 class="text-white font-semibold text-lg mb-2">So sánh các giá trị</h3>
+                    <p class="text-slate-400 text-sm mb-4">Đối chiếu quy mô, doanh thu, hiệu suất giữa các nhóm hoặc theo dòng thời gian.</p>
+                    <div class="bg-slate-800 rounded p-2 text-xs text-blue-300">
+                        <span>Nhấn để xem sơ đồ Over Time vs Among Items</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div onclick="togglePillarDetail('dist-panel')" class="glass-card p-6 rounded-xl border-t-4 border-orange-400 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="text-orange-400 font-bold text-lg uppercase tracking-wider">2. Distribution</div>
+                        <span class="text-slate-500 group-hover:text-orange-400">🔍 Chi tiết</span>
+                    </div>
+                    <h3 class="text-white font-semibold text-lg mb-2">Phân bổ dữ liệu</h3>
+                    <p class="text-slate-400 text-sm mb-4">Tìm kiếm mức độ tập trung, tần suất xuất hiện và mật độ của các điểm dữ liệu thô.</p>
+                    <div class="bg-slate-800 rounded p-2 text-xs text-orange-300">
+                        <span>Nhấn để xem sơ đồ Single vs Multi-Variable</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div onclick="togglePillarDetail('comp-set-panel')" class="glass-card p-6 rounded-xl border-t-4 border-green-400 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="text-green-400 font-bold text-lg uppercase tracking-wider">3. Composition</div>
+                        <span class="text-slate-500 group-hover:text-green-400">🔍 Chi tiết</span>
+                    </div>
+                    <h3 class="text-white font-semibold text-lg mb-2">Cơ cấu & Thành phần</h3>
+                    <p class="text-slate-400 text-sm mb-4">Biểu diễn các thành phần nhỏ đóng góp thế nào vào bức tranh tổng thể 100%.</p>
+                    <div class="bg-slate-800 rounded p-2 text-xs text-green-300">
+                        <span>Nhấn để xem sơ đồ Changing Over Time vs Static</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div onclick="togglePillarDetail('rel-panel')" class="glass-card p-6 rounded-xl border-t-4 border-purple-400 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="text-purple-400 font-bold text-lg uppercase tracking-wider">4. Relationship</div>
+                        <span class="text-slate-500 group-hover:text-purple-400">🔍 Chi tiết</span>
+                    </div>
+                    <h3 class="text-white font-semibold text-lg mb-2">Mối quan hệ tương hỗ</h3>
+                    <p class="text-slate-400 text-sm mb-4">Chứng minh tương quan đồng biến, nghịch biến hoặc quy luật giữa 2 hay nhiều biến số.</p>
+                    <div class="bg-slate-800 rounded p-2 text-xs text-purple-300">
+                        <span>Nhấn để xem sơ đồ Phân tích tương quan phức tạp</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETAILED EXPANSION CHAT-SHEET PANELS -->
+            <div id="pillar-details" class="mt-8 space-y-4">
+                
+                <!-- Comparison Detail Panel -->
+                <div id="comp-panel" class="hidden glass-card p-6 rounded-xl border border-blue-500/30 space-y-6">
+                    <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+                        <h4 class="text-2xl font-bold text-blue-400 uppercase">Comparison Decision Tree (Cây Quyết Định So Sánh)</h4>
+                        <button onclick="closeAllPanels()" class="text-slate-400 hover:text-white">✕ Đóng</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <h5 class="text-lg font-bold text-white">1. Over Time (Theo dòng thời gian)</h5>
+                            <ul class="space-y-2 text-slate-300 text-sm">
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-blue-300 block">Cyclical Data (Dữ liệu tuần hoàn/chu kỳ)</strong>
+                                    Biểu diễn giá trị lặp lại theo mùa, chu kỳ mà không so sánh trực tiếp các mốc liên kề. <br>
+                                    <span class="text-teal-400">✓ Đề xuất tối ưu: Radar Chart (Biểu đồ mạng nhện)</span>
+                                </li>
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-blue-300 block">Non-Cyclical Data (Dữ liệu thời gian tuyến tính)</strong>
+                                    Xem xét xu hướng phát triển liên tục qua nhiều mốc. <br>
+                                    <span class="text-teal-400">✓ Ít mốc danh mục: Bar Chart Vertical (Cột đứng)</span> <br>
+                                    <span class="text-teal-400">✓ Nhiều mốc thời gian: Line Chart (Biểu đồ đường)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="space-y-4">
+                            <h5 class="text-lg font-bold text-white">2. Among Items (So sánh các mục độc lập)</h5>
+                            <ul class="space-y-2 text-slate-300 text-sm">
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-blue-300 block">One Variable per Item (Một biến số trên một mục)</strong>
+                                    So sánh duy nhất 1 đại lượng (ví dụ: Doanh thu của các phòng ban). <br>
+                                    <span class="text-teal-400">✓ Nhiều mục (Many Items): Bar Chart Horizontal (Cột ngang)</span> <br>
+                                    <span class="text-teal-400">✓ Ít mục (Few Items): Bar Chart Vertical (Cột đứng)</span>
+                                </li>
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-blue-300 block">Two Variables per Item (Hai biến số khác biệt trên một mục)</strong>
+                                    Vừa so sánh quy mô tiền tệ vừa theo dõi phần trăm biến động. <br>
+                                    <span class="text-teal-400">✓ Đề xuất tối ưu: Combo Line & Column Chart</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distribution Detail Panel -->
+                <div id="dist-panel" class="hidden glass-card p-6 rounded-xl border border-orange-500/30 space-y-6">
+                    <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+                        <h4 class="text-2xl font-bold text-orange-400 uppercase">Distribution Decision Tree (Cây Quyết Định Phân Bổ)</h4>
+                        <button onclick="closeAllPanels()" class="text-slate-400 hover:text-white">✕ Đóng</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <h5 class="text-lg font-bold text-white">1. Single Variable (Phân tích một biến đơn)</h5>
+                            <ul class="space-y-2 text-slate-300 text-sm">
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-orange-300 block">Few Data Points (Tập mẫu nhỏ)</strong>
+                                    <span class="text-teal-400">✓ Đề xuất tối ưu: Column/Bar Histogram (Biểu đồ tần suất dạng cột)</span>
+                                </li>
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-orange-300 block">Many Data Points (Tập mẫu khổng lồ)</strong>
+                                    <span class="text-teal-400">✓ Đề xuất tối ưu: Line Histogram (Biểu đồ tần suất dạng đường)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="space-y-4">
+                            <h5 class="text-lg font-bold text-white">2. Multi-Variable (Phân tích đa biến số)</h5>
+                            <ul class="space-y-2 text-slate-300 text-sm">
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-orange-300 block">Two Variables (Hai biến số)</strong>
+                                    Tìm quy luật phân bổ và độ tập trung của hai đại lượng. <br>
+                                    <span class="text-teal-400">✓ Đề xuất tối ưu: Scatter Plot (Biểu đồ phân tán)</span>
+                                </li>
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-orange-300 block">Three Variables / Many Categories (Ba biến hoặc lồng phân cấp)</strong>
+                                    Xem xét độ rộng phân bổ đa chiều hoặc lồng ghép cấp danh mục. <br>
+                                    <span class="text-teal-400">✓ Ba biến số: 3D Area Chart</span> <br>
+                                    <span class="text-teal-400">✓ Phân cấp lồng ghép (Hierarchical): Sunburst Chart (Hạt nhân hướng tâm)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Composition Detail Panel -->
+                <div id="comp-set-panel" class="hidden glass-card p-6 rounded-xl border border-green-500/30 space-y-6">
+                    <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+                        <h4 class="text-2xl font-bold text-green-400 uppercase">Composition Decision Tree (Cây Quyết Định Cơ Cấu)</h4>
+                        <button onclick="closeAllPanels()" class="text-slate-400 hover:text-white">✕ Đóng</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <h5 class="text-lg font-bold text-white">1. Changing Over Time (Cơ cấu thay đổi liên tục)</h5>
+                            <ul class="space-y-2 text-slate-300 text-sm">
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-green-300 block">Only Relative Differences Matter (Chỉ quan tâm tỷ lệ phần trăm)</strong>
+                                    <span class="text-teal-400">✓ Đề xuất tối ưu: Stacked 100% Bar/Column Chart hoặc Stacked Area 100% Chart</span>
+                                </li>
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-green-300 block">Relative and Absolute Differences Matter (Quan tâm cả tỷ lệ lẫn số tuyệt đối)</strong>
+                                    <span class="text-teal-400">✓ Đề xuất tối ưu: Stacked Column Chart thông thường hoặc Stacked Area Chart</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="space-y-4">
+                            <h5 class="text-lg font-bold text-white">2. Static Composition (Cơ cấu tĩnh tại 1 thời điểm)</h5>
+                            <ul class="space-y-2 text-slate-300 text-sm">
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-green-300 block">Simple Share of Total (Tỷ lệ phần chia đơn giản)</strong>
+                                    <span class="text-teal-400">✓ Đề xuất tối ưu: Pie Chart / Donut Chart (Khuyên dùng khi ít hơn 5 danh mục)</span>
+                                </li>
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-green-300 block">Accumulation / Subtraction to Total (Biến động tích lũy tăng/giảm)</strong>
+                                    <span class="text-teal-400">✓ Đề xuất tối ưu: Waterfall Chart (Biểu đồ thác nước) cho báo cáo dòng tiền/P&L</span>
+                                </li>
+                                <li class="bg-slate-900/60 p-3 rounded">
+                                    <strong class="text-green-300 block">Components of Components (Cấu trúc phân mục lồng nhau)</strong>
+                                    <span class="text-teal-400">✓ Đề xuất tối ưu: Stacked 100% Bar Chart with Subcomponents hoặc Treemap (Khi độ chênh lệch quy mô lớn)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relationship Detail Panel -->
+                <div id="rel-panel" class="hidden glass-card p-6 rounded-xl border border-purple-500/30 space-y-6">
+                    <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+                        <h4 class="text-2xl font-bold text-purple-400 uppercase">Relationship Decision Tree (Cây Quyết Định Tương Quan)</h4>
+                        <button onclick="closeAllPanels()" class="text-slate-400 hover:text-white">✕ Đóng</button>
+                    </div>
+                    <div class="grid grid-cols-1 gap-6">
+                        <div class="space-y-4">
+                            <h5 class="text-lg font-bold text-white">Xác định mối tương quan giữa các chiều dữ liệu</h5>
+                            <p class="text-sm text-slate-400">Được ứng dụng để chứng minh mối liên kết nhân quả giữa các biến định lượng của doanh nghiệp.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-slate-900/60 p-4 rounded">
+                                    <strong class="text-purple-300 block text-base">Two Variables (Hai biến tương quan)</strong>
+                                    Theo dõi điểm hội tụ, hướng đồng biến dốc lên hay nghịch biến dốc xuống. <br>
+                                    <span class="text-teal-400 font-semibold">✓ Đề xuất tối ưu: Scatter Plot (Biểu đồ phân tán)</span>
+                                </div>
+                                <div class="bg-slate-900/60 p-4 rounded">
+                                    <strong class="text-purple-300 block text-base">Three Variables (Ba biến tương quan)</strong>
+                                    Biến thứ ba được biểu thị gián tiếp thông qua độ lớn (đường kính) của bong bóng số liệu. <br>
+                                    <span class="text-teal-400 font-semibold">✓ Đề xuất tối ưu: Bubble Chart (Biểu đồ bong bóng)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                <div class="glass-card rounded-xl p-4">
+                    <h4 class="text-blue-400 font-bold mb-2 text-center">So sánh danh mục dài (Horizontal Bar)</h4>
+                    <div class="chart-container h-64">
+                        <canvas id="horizBarChart"></canvas>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-4">
+                    <h4 class="text-purple-400 font-bold mb-2 text-center">Tương quan Khối lượng & Doanh thu (Scatter WebGL)</h4>
+                    <div class="chart-container h-64 bg-slate-900 rounded" id="plotlyScatter"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-2xl p-6 md:p-10 shadow-2xl space-y-12">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-pink-400">III. Thực Chiến: Chọn Biểu Đồ Theo Ngữ Cảnh</h2>
+                <p class="text-slate-400 text-lg max-w-3xl mx-auto">Không có biểu đồ nào hoàn hảo cho mọi trường hợp. Hãy chọn vũ khí dựa trên câu chuyện bạn muốn kể.</p>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                
+                <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 flex flex-col">
+                    <div class="mb-4">
+                        <span class="bg-teal-500/20 text-teal-400 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Tình huống 1</span>
+                        <h3 class="text-xl font-bold text-white mt-2">Báo cáo Doanh thu & Tần suất</h3>
+                        <p class="text-sm text-slate-400 mt-2">Khi bạn cần báo cáo 2 biến số khác nhau trên cùng một nhóm sản phẩm (Vừa xem tổng Doanh thu, vừa xem Tần suất mua). Cột thể hiện độ lớn dòng tiền, Line biểu diễn tần suất dao động. Rõ ràng và tinh gọn!</p>
+                    </div>
+                    <div class="mt-auto bg-slate-900 rounded p-2">
+                        <div class="chart-container h-64">
+                            <canvas id="comboChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 flex flex-col">
+                    <div class="mb-4">
+                        <span class="bg-orange-500/20 text-orange-400 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Tình huống 2</span>
+                        <h3 class="text-xl font-bold text-white mt-2">So sánh đột biến 2 thời điểm</h3>
+                        <p class="text-sm text-slate-400 mt-2">Bạn muốn làm nổi bật sự thay đổi của các vùng miền chỉ giữa Tháng 2 và Tháng 3? Đừng dùng biểu đồ đường thông thường. <strong>Slope Chart</strong> với độ dốc đứng chính là vũ khí chỉ ra tốc độ tăng trưởng nhảy vọt.</p>
+                    </div>
+                    <div class="mt-auto bg-slate-900 rounded p-2">
+                        <div class="chart-container h-64">
+                            <canvas id="slopeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 flex flex-col">
+                    <div class="mb-4">
+                        <span class="bg-green-500/20 text-green-400 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Tình huống 3</span>
+                        <h3 class="text-xl font-bold text-white mt-2">Tỷ trọng thay đổi theo thời gian</h3>
+                        <p class="text-sm text-slate-400 mt-2">Nhớ kỹ: Pie Chart chỉ dùng cho cơ cấu tĩnh. Nếu muốn thấy tỷ trọng đóng góp biến động qua chuỗi 6 tháng, bắt buộc phải dùng <strong>Stacked Column 100%</strong>.</p>
+                    </div>
+                    <div class="mt-auto bg-slate-900 rounded p-2">
+                        <div class="chart-container h-64">
+                            <canvas id="stackedChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="space-y-10">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400">IV. Quy Trình 3 Bước Đạt "Đỉnh Cao" Trực Quan</h2>
+                <p class="text-slate-400 text-lg">Áp dụng tư duy này để thuyết phục hoàn toàn Ban Giám đốc & Khách hàng.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center md:items-start gap-4 md:gap-0 mt-8">
+                
+                <div class="flex flex-col items-center w-full md:w-1/3 px-4 text-center">
+                    <div class="step-circle bg-gradient-to-br from-blue-400 to-blue-600 text-white">1</div>
+                    <h3 class="text-xl font-bold text-blue-400 mt-4 uppercase">Choose</h3>
+                    <p class="text-slate-300 mt-2 text-sm">Chọn đúng kiểu biểu đồ theo ngữ cảnh và câu chuyện dữ liệu (Dựa trên 4 trụ cột phân tích).</p>
+                </div>
+
+                <div class="connector md:block"></div>
+
+                <div class="flex flex-col items-center w-full md:w-1/3 px-4 text-center">
+                    <div class="step-circle bg-gradient-to-br from-teal-400 to-teal-600 text-white">2</div>
+                    <h3 class="text-xl font-bold text-teal-400 mt-4 uppercase">Simplify</h3>
+                    <p class="text-slate-300 mt-2 text-sm">Đơn giản hóa, tối giản thiết kế. Loại bỏ các chi tiết thừa thãi như đường lưới đậm, màu nền lòe loẹt, border rườm rà.</p>
+                </div>
+
+                <div class="connector md:block"></div>
+
+                <div class="flex flex-col items-center w-full md:w-1/3 px-4 text-center">
+                    <div class="step-circle bg-gradient-to-br from-orange-400 to-orange-600 text-white">3</div>
+                    <h3 class="text-xl font-bold text-orange-400 mt-4 uppercase">Amplify</h3>
+                    <p class="text-slate-300 mt-2 text-sm">Khuếch đại thông tin. Làm nổi bật con số đắt giá nhất bằng màu tương phản mạnh hoặc ghi chú trực tiếp lên biểu đồ.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ✨ NEW AI SEGMENT: AI CHART ADVISOR & STORYTELLER -->
+        <section class="glass-card rounded-2xl p-6 md:p-10 border-t-8 border-purple-500 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+            
+            <div class="relative z-10 space-y-6">
+                <div class="border-b border-slate-700 pb-4">
+                    <h2 class="text-3xl font-bold text-white flex items-center gap-2">
+                        ✨ Trợ Lý Thiết Kế Biểu Đồ AI
+                    </h2>
+                    <p class="text-purple-300 mt-1">Được hỗ trợ bởi Gemini API. Nhập yêu cầu phân tích dữ liệu của bạn để nhận thiết kế và kịch bản thuyết trình tối ưu nhất.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2">Mục tiêu Phân tích Dữ liệu của bạn là gì?</label>
+                            <select id="ai-category" class="w-full p-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:border-purple-500 focus:outline-none">
+                                <option value="Comparison (So sánh các giá trị)">So sánh dữ liệu (Comparison)</option>
+                                <option value="Distribution (Tìm phân bổ/tần suất dữ liệu)">Tìm phân bổ dữ liệu (Distribution)</option>
+                                <option value="Composition (Cơ cấu, tỷ lệ đóng góp)">Xem tỷ lệ/cơ cấu đóng góp (Composition)</option>
+                                <option value="Relationship (Mối tương quan giữa các biến)">Phân tích mối tương quan (Relationship)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2">Mô tả tập dữ liệu hoặc ngữ cảnh báo cáo của bạn:</label>
+                            <textarea id="ai-query" rows="4" placeholder="Ví dụ: Tôi muốn báo cáo doanh thu bán các dòng xe ô tô điện của Phú Hưng qua 12 tháng năm 2025 để đề xuất ngân sách đầu tư cho năm sau..." class="w-full p-3 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:border-purple-500 focus:outline-none resize-none"></textarea>
+                        </div>
+                        <button id="ai-submit-btn" class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 font-bold rounded-lg text-white transition-all shadow-lg shadow-purple-500/20 active:scale-[0.98]">
+                            ✨ Nhận Đề Xuất Trực Quan Hóa AI
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-900/60 border border-slate-700 rounded-xl p-6 min-h-[300px] flex flex-col justify-center relative">
+                        <!-- Loading Indicator -->
+                        <div id="ai-loading" class="hidden absolute inset-0 bg-slate-900/90 rounded-xl flex flex-col items-center justify-center space-y-4 z-20">
+                            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500"></div>
+                            <span class="text-sm text-purple-300 font-semibold animate-pulse">Trí tuệ nhân tạo đang phân tích số liệu...</span>
+                        </div>
+
+                        <!-- Idle State -->
+                        <div id="ai-idle" class="text-center space-y-3">
+                            <div class="text-5xl">🧠</div>
+                            <h3 class="text-lg font-bold text-white">Chờ lệnh phân tích</h3>
+                            <p class="text-sm text-slate-400 max-w-sm mx-auto">Hãy lựa chọn mục tiêu và nhập dữ liệu ở bên trái, Trí tuệ Phú Hưng AI sẽ tư vấn biểu đồ tối ưu và câu chuyện dữ liệu thuyết phục nhất.</p>
+                        </div>
+
+                        <!-- Result Display -->
+                        <div id="ai-result" class="hidden space-y-4 text-left">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full uppercase tracking-wider" id="res-pillar">Comparison</span>
+                                <span class="text-xs text-slate-400">Gemini 2.5 Flash</span>
+                            </div>
+                            <h3 class="text-2xl font-black text-white" id="res-chart-type">Biểu đồ Đề xuất</h3>
+                            <div class="space-y-4 text-slate-300 text-sm">
+                                <div class="border-l-2 border-purple-500 pl-3">
+                                    <strong class="text-purple-400 block text-xs uppercase tracking-wider">Lý do chọn biểu đồ:</strong>
+                                    <p id="res-rationale" class="mt-1 text-slate-200"></p>
+                                </div>
+                                <div class="border-l-2 border-pink-500 pl-3">
+                                    <strong class="text-pink-400 block text-xs uppercase tracking-wider">Nghệ thuật kể chuyện (Storytelling):</strong>
+                                    <p id="res-narrative" class="mt-1 text-slate-200 italic"></p>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                    <div class="bg-slate-800/50 p-3 rounded border border-slate-700">
+                                        <strong class="text-teal-400 text-xs block uppercase">Đơn giản hóa (Simplify)</strong>
+                                        <p id="res-simplify" class="mt-1 text-xs text-slate-300"></p>
+                                    </div>
+                                    <div class="bg-slate-800/50 p-3 rounded border border-slate-700">
+                                        <strong class="text-orange-400 text-xs block uppercase">Khuếch đại (Amplify)</strong>
+                                        <p id="res-amplify" class="mt-1 text-xs text-slate-300"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🚀 NEW SEPARATED QUIZ REDIRECT ZONE -->
+        <section class="glass-card rounded-2xl p-8 border-t-8 border-teal-500 text-center space-y-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-teal-500/5 to-blue-500/5"></div>
+            <div class="relative z-10 max-w-2xl mx-auto space-y-4">
+                <div class="text-5xl">🏆</div>
+                <h2 class="text-3xl font-extrabold text-white">Sẵn Sàng Thử Thách Kỹ Năng?</h2>
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                    Bạn đã nắm giữ trọn bộ bí kíp trực quan hóa dữ liệu từ cơ bản đến thực chiến của khóa học! 
+                    Bây giờ là lúc chứng minh năng lực để mang về **+10 Điểm cơ bản** cùng cơ hội giật giải thưởng **Ngôi sao sáng** cực đỉnh.
+                </p>
+                <div class="p-4 bg-slate-900/60 rounded-xl inline-block border border-slate-700">
+                    <span class="text-sm font-semibold text-teal-400 flex items-center justify-center gap-2">
+                        ⭐ Yêu cầu đạt: ≥ 85% (3/3 câu đúng) • Điểm thưởng Streak: +6 điểm
+                    </span>
+                </div>
+                <div class="pt-2">
+                    <p class="text-xs text-slate-500">Mẹo: Hệ thống câu hỏi đã được tách thành phân hệ thi đấu riêng biệt để theo dõi tiến trình của bạn trực quan nhất!</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800 py-8 text-center text-slate-500 text-sm mt-12">
+        <p>Micro-learning 2026 Project • AI & Data Foundation</p>
+    </footer>
+
+    <script>
+        // TOGGLE DETAILED CARD FOR PILLARS
+        function togglePillarDetail(panelId) {
+            const panels = ['comp-panel', 'dist-panel', 'comp-set-panel', 'rel-panel'];
+            panels.forEach(p => {
+                const el = document.getElementById(p);
+                if (p === panelId) {
+                    el.classList.toggle('hidden');
+                    if (!el.classList.contains('hidden')) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        function closeAllPanels() {
+            const panels = ['comp-panel', 'dist-panel', 'comp-set-panel', 'rel-panel'];
+            panels.forEach(p => {
+                document.getElementById(p).classList.add('hidden');
+            });
+        }
+
+        const wrapLabel = (label, maxChars) => {
+            if (typeof label !== 'string' || label.length <= maxChars) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (let i = 0; i < words.length; i++) {
+                const word = words[i];
+                if ((currentLine + word).length > maxChars) {
+                    if (currentLine !== '') {
+                        lines.push(currentLine.trim());
+                        currentLine = word + ' ';
+                    } else {
+                        lines.push(word);
+                        currentLine = '';
+                    }
+                } else {
+                    currentLine += word + ' ';
+                }
+            }
+            if (currentLine.trim() !== '') lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const commonTooltipConfig = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                },
+                legend: { labels: { color: '#cbd5e1' } }
+            },
+            scales: {
+                x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(51, 65, 85, 0.3)' } },
+                y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(51, 65, 85, 0.3)' } }
+            },
+            maintainAspectRatio: false,
+            responsive: true
+        };
+
+        const hideGridScaleConfig = {
+            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+            y: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+        };
+
+        Chart.defaults.color = '#cbd5e1';
+        Chart.defaults.font.family = "'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+
+        const ctxBadPie = document.getElementById('badPieChart').getContext('2d');
+        const labelsBadPie = ['Chi phí Marketing khu vực Miền Bắc', 'Chi phí Marketing khu vực Miền Nam', 'Chi phí Vận hành Logistics nội địa', 'Bảo trì hệ thống server phân tán', 'Phụ cấp nhân viên khối Back Office', 'Lương cố định khối Sales & Marketing', 'Đầu tư công nghệ AI Analytics mới', 'Chi phí mặt bằng văn phòng hạng A', 'Tổ chức sự kiện ra mắt quý 1', 'Thuế doanh nghiệp dự kiến đóng', 'Quỹ dự phòng rủi ro tài chính', 'Đào tạo nhân sự cấp trung', 'Mua sắm thiết bị phần cứng mới', 'Chi phí công tác nước ngoài', 'Bảo hiểm y tế bổ sung nhân viên', 'Chi phí điện nước và internet', 'Quảng cáo trên mảng Social Media', 'PR truyền thống trên báo chí', 'Tài trợ các hoạt động cộng đồng', 'Khấu hao tài sản cố định công ty'];
+        const wrappedLabelsBadPie = labelsBadPie.map(l => wrapLabel(l, 16));
+        
+        new Chart(ctxBadPie, {
+            type: 'pie',
+            data: {
+                labels: wrappedLabelsBadPie,
+                datasets: [{
+                    data: [5, 4.8, 4.5, 4, 3.8, 3.5, 3.2, 3, 2.8, 2.5, 2.2, 2, 1.8, 1.5, 1.2, 1, 0.8, 0.5, 0.3, 0.2],
+                    backgroundColor: ['#2dd4bf', '#fb923c', '#c084fc', '#f472b6', '#60a5fa', '#4ade80', '#facc15', '#f87171', '#38bdf8', '#a78bfa', '#fbbf24', '#34d399', '#818cf8', '#f43f5e', '#22d3ee', '#a3e635', '#c084fc', '#fb923c', '#2dd4bf', '#94a3b8'],
+                    borderWidth: 1,
+                    borderColor: '#0f172a'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipConfig.plugins.tooltip
+                }
+            }
+        });
+
+        const ctxHoriz = document.getElementById('horizBarChart').getContext('2d');
+        const labelsHoriz = ['Gói Giải pháp Công nghệ Thông tin', 'Dịch vụ Tư vấn Tài chính Doanh nghiệp', 'Phần mềm Quản trị Nhân sự HRM', 'Hệ thống Lưu trữ Dữ liệu Đám mây', 'Chiến dịch Tiếp thị Kỹ thuật số Toàn diện'];
+        new Chart(ctxHoriz, {
+            type: 'bar',
+            data: {
+                labels: labelsHoriz.map(l => wrapLabel(l, 16)),
+                datasets: [{
+                    label: 'Doanh thu dự kiến (Tỷ VNĐ)',
+                    data: [120, 95, 78, 65, 45],
+                    backgroundColor: '#60a5fa',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                ...commonTooltipConfig,
+                indexAxis: 'y'
+            }
+        });
+
+        const scatterData = [{x: 10, y: 50}, {x: 15, y: 65}, {x: 20, y: 70}, {x: 25, y: 90}, {x: 35, y: 110}, {x: 40, y: 115}, {x: 50, y: 130}, {x: 60, y: 150}, {x: 65, y: 145}, {x: 75, y: 170}, {x: 80, y: 185}, {x: 90, y: 200}, {x: 22, y: 80}, {x: 45, y: 120}, {x: 55, y: 140}, {x: 70, y: 160}, {x: 85, y: 190}, {x: 95, y: 210}, {x: 12, y: 60}, {x: 28, y: 95}, {x: 38, y: 112}, {x: 48, y: 128}, {x: 58, y: 148}, {x: 68, y: 155}, {x: 78, y: 175}, {x: 88, y: 195}];
+        const trace = {
+            x: scatterData.map(d => d.x),
+            y: scatterData.map(d => d.y),
+            mode: 'markers',
+            type: 'scattergl',
+            marker: { color: '#c084fc', size: 8, opacity: 0.8 },
+            name: 'Transactions'
+        };
+        const layout = {
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            margin: { t: 10, l: 40, r: 10, b: 40 },
+            xaxis: { title: 'Lượt tương tác (Clicks)', color: '#94a3b8', gridcolor: 'rgba(51, 65, 85, 0.3)' },
+            yaxis: { title: 'Doanh thu (Triệu VNĐ)', color: '#94a3b8', gridcolor: 'rgba(51, 65, 85, 0.3)' },
+            font: { color: '#cbd5e1', family: "'Segoe UI', sans-serif" }
+        };
+        Plotly.newPlot('plotlyScatter', [trace], layout, {responsive: true, displayModeBar: false});
+
+        const ctxCombo = document.getElementById('comboChart').getContext('2d');
+        const comboLabels = ['D&F Products', 'F&V Fresh', 'Fish & Seafood', 'Meat Processed', 'SG General'];
+        new Chart(ctxCombo, {
+            type: 'bar',
+            data: {
+                labels: comboLabels.map(l => wrapLabel(l, 16)),
+                datasets: [
+                    {
+                        type: 'line',
+                        label: 'Tần suất (lần/tháng)',
+                        data: [45, 60, 30, 50, 25],
+                        borderColor: '#fb923c',
+                        backgroundColor: '#fb923c',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        yAxisID: 'y1'
+                    },
+                    {
+                        type: 'bar',
+                        label: 'Doanh số (Triệu VNĐ)',
+                        data: [150, 80, 200, 120, 300],
+                        backgroundColor: '#2dd4bf',
+                        borderRadius: 4,
+                        yAxisID: 'y'
+                    }
+                ]
+            },
+            options: {
+                ...commonTooltipConfig,
+                scales: {
+                    x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+                    y: { type: 'linear', display: true, position: 'left', ticks: { color: '#2dd4bf' }, grid: { color: 'rgba(51, 65, 85, 0.2)' } },
+                    y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#fb923c' } }
+                }
+            }
+        });
+
+        const ctxSlope = document.getElementById('slopeChart').getContext('2d');
+        new Chart(ctxSlope, {
+            type: 'line',
+            data: {
+                labels: ['Tháng 2', 'Tháng 3'],
+                datasets: [
+                    { label: 'Đông Nam Bộ', data: [120, 250], borderColor: '#f472b6', backgroundColor: '#f472b6', borderWidth: 4, pointRadius: 6 },
+                    { label: 'Đồng bằng SCL', data: [90, 110], borderColor: '#64748b', backgroundColor: '#64748b', borderWidth: 2, pointRadius: 4, borderDash: [5, 5] },
+                    { label: 'Miền Trung', data: [150, 140], borderColor: '#475569', backgroundColor: '#475569', borderWidth: 2, pointRadius: 4, borderDash: [5, 5] }
+                ]
+            },
+            options: {
+                ...commonTooltipConfig,
+                scales: hideGridScaleConfig,
+                plugins: {
+                    ...commonTooltipConfig.plugins,
+                    legend: { position: 'bottom', labels: { color: '#cbd5e1' } }
+                },
+                layout: { padding: { left: 20, right: 20, top: 20, bottom: 20 } }
+            }
+        });
+
+        const ctxStacked = document.getElementById('stackedChart').getContext('2d');
+        new Chart(ctxStacked, {
+            type: 'bar',
+            data: {
+                labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
+                datasets: [
+                    { label: 'Miền Bắc', data: [30, 32, 28, 25, 20, 15], backgroundColor: '#2dd4bf' },
+                    { label: 'Miền Trung', data: [20, 18, 22, 25, 30, 35], backgroundColor: '#60a5fa' },
+                    { label: 'Miền Nam', data: [50, 50, 50, 50, 50, 50], backgroundColor: '#fb923c' }
+                ]
+            },
+            options: {
+                ...commonTooltipConfig,
+                scales: {
+                    x: { stacked: true, ticks: { color: '#94a3b8' }, grid: { display: false } },
+                    y: { stacked: true, min: 0, max: 100, ticks: { callback: (value) => value + '%', color: '#94a3b8' }, grid: { color: 'rgba(51, 65, 85, 0.3)' } }
+                }
+            }
+        });
+
+        // ✨ IMPLEMENTING GEMINI AI INTEGRATION
+        const aiSubmitBtn = document.getElementById('ai-submit-btn');
+        const aiLoading = document.getElementById('ai-loading');
+        const aiIdle = document.getElementById('ai-idle');
+        const aiResult = document.getElementById('ai-result');
+
+        aiSubmitBtn.addEventListener('click', async () => {
+            const query = document.getElementById('ai-query').value.trim();
+            const category = document.getElementById('ai-category').value;
+
+            if (!query) {
+                document.getElementById('ai-query').placeholder = "⚠️ Vui lòng nhập mô tả dữ liệu tại đây trước...";
+                document.getElementById('ai-query').focus();
+                return;
+            }
+
+            aiIdle.classList.add('hidden');
+            aiResult.classList.add('hidden');
+            aiLoading.classList.remove('hidden');
+
+            try {
+                const responseData = await fetchGeminiAdvise(query, category);
+                
+                document.getElementById('res-pillar').textContent = responseData.pillar;
+                document.getElementById('res-chart-type').textContent = "📊 " + responseData.chartType;
+                document.getElementById('res-rationale').textContent = responseData.rationale;
+                document.getElementById('res-narrative').textContent = `"${responseData.narrative}"`;
+                document.getElementById('res-simplify').textContent = responseData.simplifyTips;
+                document.getElementById('res-amplify').textContent = responseData.amplifyTips;
+
+                aiLoading.classList.add('hidden');
+                aiResult.classList.remove('hidden');
+            } catch (error) {
+                aiLoading.classList.add('hidden');
+                aiIdle.classList.remove('hidden');
+                document.getElementById('ai-query').value = "";
+                document.getElementById('ai-query').placeholder = "⚠️ Đã xảy ra lỗi kết nối AI. Vui lòng nhấn nút thử lại!";
+            }
+        });
+
+        async function fetchGeminiAdvise(userQuery, category) {
+            const apiKey = ""; 
+            const model = "gemini-2.5-flash-preview-09-2025";
+            const systemPrompt = `Bạn là một chuyên gia phân tích dữ liệu cao cấp và UI/UX Designer chuyên về trực quan hóa dữ liệu (Data Visualization). 
+            Hãy phân tích yêu cầu của người dùng, đề xuất loại biểu đồ tốt nhất từ tài liệu huấn luyện (Comparison, Distribution, Composition, Relationship). 
+            Bạn PHẢI trả về chính xác định dạng JSON không chứa Markdown bên ngoài (không bao gồm các khối mã như \`\`\`json).
+            Cấu trúc JSON bắt buộc:
+            {
+              "chartType": "Tên biểu đồ (ví dụ: Combo Chart, Slope Chart, Stacked Column 100%, v.v.)",
+              "pillar": "Thuộc trụ cột phân tích nào trong 4 trụ cột",
+              "rationale": "Lý giải ngắn gọn, sắc bén lý do chọn loại biểu đồ này",
+              "narrative": "Gợi ý 1-2 câu kịch bản nói (Storytelling) hấp dẫn để trình bày trước Ban Giám đốc",
+              "simplifyTips": "Cách tối giản tối đa biểu đồ để tránh gây rối mắt",
+              "amplifyTips": "Cách làm nổi bật (Khuếch đại) điểm mấu chốt quan trọng nhất trên biểu đồ"
+            }`;
+
+            const payload = {
+                contents: [{
+                    parts: [{
+                        text: `Mục tiêu phân tích: ${category}. Mô tả dữ liệu từ người dùng: "${userQuery}". Hãy đề xuất biểu đồ tối ưu nhất.`
+                    }]
+                }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json"
+                }
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+            let delay = 1000;
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    return JSON.parse(text);
+                } catch (error) {
+                    if (i === 4) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
