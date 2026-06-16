@@ -3,755 +3,1660 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lesson 1: Chart Types - Select the correct chart usage</title>
-    
-    <meta name="infographic-plan" content="Narrative Plan: Header aligned with user request and screenshot -> Rewards Badge Section -> I. Distortion Intro (Bad Pie Chart) -> II. Detailed 4 Data Analytics Pillars with expanded Interactive Cheat-sheets -> Integrated study examples (charts and notes) directly INSIDE each toggled pillar panel -> III. Real-world Scenarios (4 scenarios: Combo, Slope, Stacked 100%, Scatter Plot) -> IV. 3-Step Process (Choose, Simplify, Amplify) -> Separated Quiz CTA with updated wording.">
-    <meta name="compliance-confirmation" content="Explicitly confirming that NEITHER Mermaid JS NOR SVG were used anywhere in this output. All graphics use HTML/CSS or Canvas.">
-    <meta name="color-palette" content="Vibrant Tech: Slate Dark #0f172a, Teal #2dd4bf, Orange #fb923c, Purple #c084fc, Pink #f472b6, Blue #60a5fa, Green #4ade80">
-
+    <title>Module 4: Tùy Chỉnh Báo Cáo Pivot Table</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            950: '#0b0f19',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                            600: '#475569',
+                            300: '#cbd5e1',
+                            100: '#f1f5f9'
+                        },
+                        gold: {
+                            500: '#eab308',
+                            400: '#facc15',
+                            300: '#fde047'
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            400: '#34d399',
+                            600: '#059669'
+                        },
+                        sky: {
+                            500: '#0ea5e9',
+                            400: '#38bdf8',
+                            600: '#0284c7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0f172a; color: #f8fafc; }
-        .glass-card { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
-        .chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 320px; max-height: 350px; }
-        .glow-text { text-shadow: 0 0 10px rgba(45, 212, 191, 0.5); }
-        .step-circle { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 2rem; font-weight: bold; margin: 0 auto; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5); }
-        .connector { height: 4px; width: 50px; background-color: #475569; margin-top: 40px; }
-        @media (max-width: 768px) { .connector { display: none; } .step-circle { margin-bottom: 1rem; } }
+        .slide-enter {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hotspot-pulse {
+            animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 0.4; }
+        }
     </style>
 </head>
-<body class="antialiased overflow-x-hidden">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
 
-    <nav class="fixed top-0 w-full z-50 glass-card border-b-0 border-slate-700 p-4 shadow-lg">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="font-bold text-xl tracking-wider text-teal-400">Micro-learning project 2026</div>
-            <div class="text-sm font-medium px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full">AI & Data Foundation</div>
-        </div>
-    </nav>
-
-    <main class="pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
-
-        <section class="text-center space-y-6 animate-fade-in-up">
-            <div class="inline-block px-4 py-1.5 bg-teal-500/10 border border-teal-400/30 rounded-full text-xs font-bold text-teal-400 uppercase tracking-widest">
-                Lesson 1: Chart Types - Select the correct chart usage
-            </div>
-            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight glow-text text-white">Nghệ thuật "Giao tiếp" bằng Số liệu</h1>
-            <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto">Chọn Đúng Biểu Đồ, Chốt Đúng Vấn Đề</p>
-        </section>
-
-        <section class="glass-card rounded-2xl p-6 md:p-10 shadow-2xl">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-                <div class="space-y-6">
-                    <h2 class="text-3xl font-bold text-orange-400 border-l-4 border-orange-500 pl-4">I. Khi số liệu bị trực quan "bóp méo"</h2>
-                    <p class="text-lg text-slate-300 leading-relaxed">
-                        Bạn đã bao giờ rơi vào tình huống: Số liệu kinh doanh rất đẹp, nhưng khi vẽ lên biểu đồ thì người xem chỉ thấy... một rừng thông tin rối rắm? Vẽ sai biểu đồ không chỉ làm giảm giá trị báo cáo, mà nguy hiểm hơn, nó bóp méo sự thật và dẫn đến những quyết định sai lầm.
-                    </p>
-                    <blockquote class="bg-slate-800/50 p-4 rounded-lg border-l-4 border-teal-500 text-teal-100 font-medium italic text-lg">
-                        "Dữ liệu chỉ thực sự có giá trị khi bạn đặt nó vào đúng ngữ cảnh."
-                    </blockquote>
-                    <p class="text-slate-400">Hãy xem ví dụ bên cạnh: Một báo cáo tỷ trọng dùng Pie Chart với quá nhiều danh mục. Ban Giám đốc hoàn toàn không thể đọc được thông tin hữu ích nào từ mớ bòng bong này!</p>
-                </div>
-                <div class="bg-slate-900 rounded-xl p-4 shadow-inner border border-red-500/30 relative">
-                    <div class="absolute -top-3 -right-3 bg-red-500 text-white font-bold py-1 px-3 rounded-full shadow-lg transform rotate-12 z-10">LỖI ĐIỂN HÌNH!</div>
-                    <div class="chart-container h-80">
-                        <canvas id="badPieChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="space-y-10">
-            <div class="text-center space-y-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-teal-400">II. 4 Trụ Cột Trong Khái Niệm Phân Tích</h2>
-                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Click vào từng trụ cột bên dưới để mở rộng các trường hợp sử dụng, biểu đồ tương tác và cẩm nang phân tích</p>
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-4">
+            <div>
+                <p class="text-xs font-semibold text-sky-400 tracking-wider uppercase">Topic 2 | AI & Data Foundation</p>
+                <h1 class="text-lg md:text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-square-poll-horizontal text-sky-500"></i>
+                    Tùy Chỉnh Báo Cáo Pivot Table
+                </h1>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <div onclick="togglePillarDetail('comp-panel')" class="glass-card p-6 rounded-xl border-t-4 border-blue-400 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
-                    <div class="flex justify-between items-center mb-3">
-                        <div class="text-blue-400 font-bold text-lg uppercase tracking-wider">1. Comparison</div>
-                        <span class="text-slate-500 group-hover:text-blue-400">🔍 Chi tiết & Ví dụ</span>
+            <div class="flex items-center gap-6">
+                <div class="bg-slate-800/80 px-4 py-1.5 rounded-full border border-slate-700/50 flex items-center gap-2">
+                    <span class="text-xs text-slate-400 font-medium">Tiến độ</span>
+                    <div class="w-24 bg-slate-700 h-2 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-sky-500 h-full transition-all duration-300" style="width: 12.5%"></div>
                     </div>
-                    <h3 class="text-white font-semibold text-lg mb-2">So sánh các giá trị</h3>
-                    <p class="text-slate-400 text-sm mb-4">Đối chiếu quy mô, doanh thu, hiệu suất giữa các nhóm hoặc theo dòng thời gian.</p>
-                    <div class="bg-slate-800 rounded p-2 text-xs text-blue-300">
-                        <span>Xem các trường hợp sử dụng Over Time vs Among Items</span>
-                    </div>
+                    <span id="progress-text" class="text-xs font-bold text-sky-400">1/8</span>
                 </div>
 
-                <div onclick="togglePillarDetail('dist-panel')" class="glass-card p-6 rounded-xl border-t-4 border-orange-400 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
-                    <div class="flex justify-between items-center mb-3">
-                        <div class="text-orange-400 font-bold text-lg uppercase tracking-wider">2. Distribution</div>
-                        <span class="text-slate-500 group-hover:text-orange-400">🔍 Chi tiết & Ví dụ</span>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <span class="text-[10px] text-slate-400 block uppercase font-bold tracking-wider">Quỹ điểm</span>
+                        <span id="score-counter" class="text-base font-black text-gold-400 flex items-center justify-end gap-1">
+                            <i class="fa-solid fa-star text-gold-500"></i> 0/15
+                        </span>
                     </div>
-                    <h3 class="text-white font-semibold text-lg mb-2">Phân bổ dữ liệu</h3>
-                    <p class="text-slate-400 text-sm mb-4">Tìm kiếm mức độ tập trung, tần suất xuất hiện và mật độ của các điểm dữ liệu thô.</p>
-                    <div class="bg-slate-800 rounded p-2 text-xs text-orange-300">
-                        <span>Xem các trường hợp sử dụng Single vs Multi-Variable</span>
-                    </div>
-                </div>
-
-                <div onclick="togglePillarDetail('comp-set-panel')" class="glass-card p-6 rounded-xl border-t-4 border-green-400 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
-                    <div class="flex justify-between items-center mb-3">
-                        <div class="text-green-400 font-bold text-lg uppercase tracking-wider">3. Composition</div>
-                        <span class="text-slate-500 group-hover:text-green-400">🔍 Chi tiết & Ví dụ</span>
-                    </div>
-                    <h3 class="text-white font-semibold text-lg mb-2">Cơ cấu & Thành phần</h3>
-                    <p class="text-slate-400 text-sm mb-4">Biểu diễn các thành phần nhỏ đóng góp thế nào vào bức tranh tổng thể 100%.</p>
-                    <div class="bg-slate-800 rounded p-2 text-xs text-green-300">
-                        <span>Xem các trường hợp sử dụng Changing Over Time vs Static</span>
-                    </div>
-                </div>
-
-                <div onclick="togglePillarDetail('rel-panel')" class="glass-card p-6 rounded-xl border-t-4 border-purple-400 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
-                    <div class="flex justify-between items-center mb-3">
-                        <div class="text-purple-400 font-bold text-lg uppercase tracking-wider">4. Relationship</div>
-                        <span class="text-slate-500 group-hover:text-purple-400">🔍 Chi tiết & Ví dụ</span>
-                    </div>
-                    <h3 class="text-white font-semibold text-lg mb-2">Mối quan hệ tương hỗ</h3>
-                    <p class="text-slate-400 text-sm mb-4">Chứng minh tương quan đồng biến, nghịch biến hoặc quy luật giữa 2 hay nhiều biến số.</p>
-                    <div class="bg-slate-800 rounded p-2 text-xs text-purple-300">
-                        <span>Xem các trường hợp sử dụng Phân tích tương quan</span>
+                    <div class="h-8 w-[1px] bg-slate-700"></div>
+                    <div class="flex items-center gap-2">
+                        <div id="badge-icon" class="h-8 w-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-500">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div class="text-left hidden sm:block">
+                            <span class="text-[10px] text-slate-400 block font-bold">Huy hiệu</span>
+                            <span id="badge-name" class="text-xs font-bold text-slate-400">Chưa mở khóa</span>
+                        </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </header>
 
-            <div id="pillar-details" class="mt-8 space-y-8 font-sans">
-                
-                <div id="comp-panel" class="hidden glass-card p-6 rounded-xl border border-blue-500/30 space-y-6">
-                    <div class="flex justify-between items-center border-b border-slate-700 pb-3">
-                        <h4 class="text-2xl font-bold text-blue-400 uppercase">Comparison (Trụ cột so sánh giá trị)</h4>
-                        <button onclick="closeAllPanels()" class="text-slate-400 hover:text-white">✕ Đóng</button>
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
+        
+        <div id="screen-1" class="slide-enter space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-sky-500"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-800 text-sky-400">PHẦN 1: HOOK</span>
+                        <h2 class="text-xl md:text-2xl font-bold mt-2 text-white">Báo cáo đúng nhưng chưa đẹp?</h2>
                     </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                        <div class="space-y-4 flex flex-col justify-between">
-                            <div>
-                                <h5 class="text-lg font-bold text-white border-b border-slate-800 pb-1">Các trường hợp sử dụng So Sánh</h5>
-                                <ul class="space-y-4 text-slate-300 text-sm mt-3">
-                                    <li class="bg-slate-900/60 p-3 rounded">
-                                        <strong class="text-blue-300 block mb-1">Over Time (Theo dòng thời gian)</strong>
-                                        ✓ Dữ liệu tuần hoàn/chu kỳ (Cyclical): <strong>Radar Chart</strong> (Ví dụ: Doanh thu lặp lại theo mùa). <br>
-                                        ✓ Tuyến tính dài hạn (Non-Cyclical - Nhiều mốc): <strong>Line Chart</strong>. <br>
-                                        ✓ Tuyến tính ngắn hạn (Ít mốc): <strong>Vertical Bar Chart</strong>.
-                                    </li>
-                                    <li class="bg-slate-900/60 p-3 rounded">
-                                        <strong class="text-blue-300 block mb-1">Among Items (Giữa các mục độc lập)</strong>
-                                        ✓ So sánh quy mô (Một biến số): <br>
-                                        &nbsp;&nbsp; - Ít mục (Few Items): <strong>Vertical Bar Chart</strong> <br>
-                                        &nbsp;&nbsp; - Nhiều mục / Nhãn chữ dài (Many Items): <strong>Horizontal Bar Chart</strong> (Ví dụ tối ưu bên phải).
-                                    </li>
-                                </ul>
-                            </div>
-                            <blockquote class="bg-slate-850 p-3 rounded border-l-4 border-blue-400 text-xs text-slate-400 italic">
-                                "Sắp xếp dữ liệu từ lớn đến nhỏ (Sorted) trước khi vẽ cột ngang giúp mắt nhận diện ngay thứ hạng đóng góp cao nhất ở trên cùng."
-                            </blockquote>
-                        </div>
-                        <div class="bg-slate-900/50 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center gap-2 mb-2">
-                                    <span class="bg-blue-500/20 text-blue-300 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Ví dụ thực tế</span>
-                                    <span class="text-slate-400 text-xs">Among Items</span>
-                                </div>
-                                <h4 class="text-white text-lg font-bold mb-4">So sánh danh mục nhãn dài (Horizontal Bar)</h4>
-                                <div class="chart-container h-64 mb-4">
-                                    <canvas id="horizBarChart"></canvas>
-                                </div>
-                            </div>
-                            <div class="bg-slate-950 p-3.5 rounded text-xs text-slate-300 space-y-1">
-                                <strong class="text-teal-400 block uppercase tracking-wider text-[10px]">Nguyên lý trực quan (UI/UX):</strong>
-                                <p class="leading-relaxed">
-                                    Nhãn chữ của các sản phẩm tài chính Phú Hưng thường rất dài. Biểu đồ cột ngang giữ cho nhãn chữ luôn nằm ngang tự nhiên từ trái sang phải, ngăn chặn lỗi nhãn chữ bị xoay nghiêng khó chịu trên thiết bị di động.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                    <span class="text-xs text-slate-400 italic">Nhấp vào 4 khu vực màu đỏ để xem điểm chưa tối ưu</span>
                 </div>
 
-                <div id="dist-panel" class="hidden glass-card p-6 rounded-xl border border-orange-500/30 space-y-6">
-                    <div class="flex justify-between items-center border-b border-slate-700 pb-3">
-                        <h4 class="text-2xl font-bold text-orange-400 uppercase">Distribution (Trụ cột phân bổ dữ liệu)</h4>
-                        <button onclick="closeAllPanels()" class="text-slate-400 hover:text-white">✕ Đóng</button>
-                    </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                        <div class="space-y-4 flex flex-col justify-between">
-                            <div>
-                                <h5 class="text-lg font-bold text-white border-b border-slate-800 pb-1">Các trường hợp sử dụng Phân Bổ</h5>
-                                <ul class="space-y-4 text-slate-300 text-sm mt-3">
-                                    <li class="bg-slate-900/60 p-3 rounded">
-                                        <strong class="text-orange-300 block mb-1">Single Variable (Phân tích một biến đơn)</strong>
-                                        ✓ Tập mẫu dữ liệu nhỏ (Few Points): <strong>Bar Histogram</strong> (Ví dụ tối ưu bên phải). <br>
-                                        ✓ Tập mẫu dữ liệu lớn (Many Points): <strong>Line Histogram</strong> (Đường trơn mật độ).
-                                    </li>
-                                    <li class="bg-slate-900/60 p-3 rounded">
-                                        <strong class="text-orange-300 block mb-1">Multi-Variable (Phân tích đa biến số)</strong>
-                                        ✓ Hai biến định lượng (Two Variables): <strong>Scatter Plot</strong> (Hỗ trợ giải mã tương quan). <br>
-                                        ✓ Ba biến định lượng (Three Variables): <strong>3D Area Chart</strong>.
-                                    </li>
-                                </ul>
-                            </div>
-                            <blockquote class="bg-slate-850 p-3 rounded border-l-4 border-orange-400 text-xs text-slate-400 italic">
-                                "Trong Histogram, các cột đứng được sắp xếp sát sàn sạt, không có khoảng cách để nhấn mạnh tính chất liên tục của dải số liệu định lượng."
-                            </blockquote>
-                        </div>
-                        <div class="bg-slate-900/50 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center gap-2 mb-2">
-                                    <span class="bg-orange-500/20 text-orange-300 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Ví dụ thực tế</span>
-                                    <span class="text-slate-400 text-xs">Single Variable</span>
-                                </div>
-                                <h4 class="text-white text-lg font-bold mb-4">Phân bổ quy mô Tài khoản Giao dịch (Bar Histogram)</h4>
-                                <div class="chart-container h-64 mb-4">
-                                    <canvas id="barHistogramChart"></canvas>
-                                </div>
-                            </div>
-                            <div class="bg-slate-950 p-3.5 rounded text-xs text-slate-300 space-y-1">
-                                <strong class="text-teal-400 block uppercase tracking-wider text-[10px]">Giải mã dữ liệu (Analytics):</strong>
-                                <p class="leading-relaxed">
-                                    Biểu đồ tự động chia tài sản tài khoản của khách hàng PHS thành các khoảng giá trị (Bins) từ 0 đến trên 5 Tỷ đồng. Chiều cao cột thể hiện mật độ tài khoản quy tụ, giúp khối kinh doanh định vị chính xác phân khúc khách hàng mục tiêu lớn nhất.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="comp-set-panel" class="hidden glass-card p-6 rounded-xl border border-green-500/30 space-y-6">
-                    <div class="flex justify-between items-center border-b border-slate-700 pb-3">
-                        <h4 class="text-2xl font-bold text-green-400 uppercase">Composition (Trụ cột phân tích cơ cấu)</h4>
-                        <button onclick="closeAllPanels()" class="text-slate-400 hover:text-white">✕ Đóng</button>
-                    </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                        <div class="space-y-4 flex flex-col justify-between">
-                            <div>
-                                <h5 class="text-lg font-bold text-white border-b border-slate-800 pb-1">Các trường hợp sử dụng Cơ Cấu</h5>
-                                <ul class="space-y-4 text-slate-300 text-sm mt-3">
-                                    <li class="bg-slate-900/60 p-3 rounded">
-                                        <strong class="text-green-300 block mb-1">Static (Cơ cấu tĩnh tại một thời điểm)</strong>
-                                        ✓ Dưới 5 danh mục đơn giản: <strong>Pie/Donut Chart</strong>. <br>
-                                        ✓ Biến động tích lũy (Cộng/Trừ): <strong>Waterfall Chart</strong> (Thác nước dòng tiền/P&L).
-                                    </li>
-                                    <li class="bg-slate-900/60 p-3 rounded">
-                                        <strong class="text-green-300 block mb-1">Changing Over Time (Thay đổi theo thời gian)</strong>
-                                        ✓ Chỉ quan tâm tỷ trọng tương đối (%): <strong>Stacked Column 100%</strong> (Ví dụ tối ưu bên phải). <br>
-                                        ✓ Quan tâm cả số tuyệt đối & cơ cấu: <strong>Stacked Column Chart thường</strong>.
-                                    </li>
-                                </ul>
-                            </div>
-                            <blockquote class="bg-slate-850 p-3 rounded border-l-4 border-green-400 text-xs text-slate-400 italic">
-                                "Stacked Column 100% giải quyết triệt để sự cồng kềnh khi cố vẽ hàng chục biểu đồ tròn tĩnh rời rạc để so sánh tỷ trọng biến động theo từng tháng."
-                            </blockquote>
-                        </div>
-                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 flex flex-col justify-between bg-slate-900/50">
-                            <div>
-                                <div class="flex items-center gap-2 mb-2">
-                                    <span class="bg-green-500/20 text-green-300 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Ví dụ thực tế</span>
-                                    <span class="text-slate-400 text-xs">Changing Over Time</span>
-                                </div>
-                                <h4 class="text-white text-lg font-bold mb-4">Tỷ trọng Doanh thu vùng miền theo tháng (Stacked 100%)</h4>
-                                <div class="chart-container h-64 mb-4">
-                                    <canvas id="stacked100ColumnChart"></canvas>
-                                </div>
-                            </div>
-                            <div class="bg-slate-950 p-3.5 rounded text-xs text-slate-300 space-y-1">
-                                <strong class="text-teal-400 block uppercase tracking-wider text-[10px]">Tư duy thiết kế chuẩn mực:</strong>
-                                <p class="leading-relaxed">
-                                    Quy đồng tổng quy mô doanh thu mỗi tháng về một cột chuẩn thống nhất có chiều cao bằng nhau tuyệt đối ($100\%$). Các dải màu sắc chồng khối bắt buộc phải xếp trên cùng một đường cơ sở thẳng tắp (Baseline = 0) ở đáy để chống bóp méo tương quan.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="rel-panel" class="hidden glass-card p-6 rounded-xl border border-purple-500/30 space-y-6">
-                    <div class="flex justify-between items-center border-b border-slate-700 pb-3">
-                        <h4 class="text-2xl font-bold text-purple-400 uppercase">Relationship & Correlation (Trụ cột tương quan)</h4>
-                        <button onclick="closeAllPanels()" class="text-slate-400 hover:text-white">✕ Đóng</button>
-                    </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-                        <div class="space-y-4 flex flex-col justify-between">
-                            <div>
-                                <h5 class="text-lg font-bold text-white border-b border-slate-800 pb-1">Các trường hợp sử dụng Tương Quan</h5>
-                                <ul class="space-y-4 text-slate-300 text-sm mt-3">
-                                    <li class="bg-slate-900/60 p-3 rounded">
-                                        <strong class="text-purple-300 block mb-1">Two Variables (Hai biến số lượng lớn)</strong>
-                                        ✓ Rải điểm dữ liệu trên tọa độ X - Y để tìm kiểm xu thế đồng biến/nghịch biến. <br>
-                                        <span class="text-teal-400">✓ Đề xuất tối ưu: Scatter Plot (Ví dụ tối ưu bên phải)</span>
-                                    </li>
-                                    <li class="bg-slate-900/60 p-3 rounded">
-                                        <strong class="text-purple-300 block mb-1">Three Variables (Ba biến số lượng lớn)</strong>
-                                        ✓ Sử dụng hệ trục X, Y và biến thứ ba được gán trực tiếp thông qua đường kính diện tích của điểm tròn. <br>
-                                        <span class="text-teal-400">✓ Đề xuất tối ưu: Bubble Chart (Biểu đồ bong bóng)</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <blockquote class="bg-slate-850 p-3 rounded border-l-4 border-purple-400 text-xs text-slate-400 italic">
-                                "Sự tương quan trực quan của Scatter Plot được giải mã dựa trên mật độ và hình dáng phân dải của đám mây điểm chứ không nằm ở số liệu trị tuyệt đối của từng điểm đơn lẻ."
-                            </blockquote>
-                        </div>
-                        <div class="bg-slate-900/50 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center gap-2 mb-2">
-                                    <span class="bg-purple-500/20 text-purple-300 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Ví dụ thực tế</span>
-                                    <span class="text-slate-400 text-xs">Two Variables</span>
-                                </div>
-                                <h4 class="text-white text-lg font-bold mb-4">Tương quan Khối lượng giao dịch & Doanh thu (Chart.js Scatter)</h4>
-                                <div class="chart-container h-64 mb-4">
-                                    <canvas id="pillar4ScatterChartjs"></canvas>
-                                </div>
-                            </div>
-                            <div class="bg-slate-950 p-3.5 rounded text-xs text-slate-300 space-y-1">
-                                <strong class="text-teal-400 block uppercase tracking-wider text-[10px]">Tâm lý học nhận thức &amp; Sự đồng điệu Gestalt:</strong>
-                                <p class="leading-relaxed">
-                                    Thay vì bắt bộ não xử lý hàng ngàn con số độc lập gây quá tải thông tin, biểu đồ phân tán gom nhóm dữ liệu thành một hình thái trực quan đồng nhất (Gestalt Proximity). Người xem có thể ngay lập tức phát hiện hướng di chuyển (đồng biến/nghịch biến) hoặc các điểm dị biệt (Outliers) chỉ trong 3 giây nhờ vào khả năng tự động nhận diện mẫu (Pattern Recognition) của hệ thống thị giác.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- III. THỰC CHIẾN CHỌN BIỂU ĐỒ THEO NGỮ CẢNH -->
-        <section class="glass-card rounded-2xl p-6 md:p-10 shadow-2xl space-y-12">
-            <div class="text-center space-y-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-pink-400">III. Thực Chiến: Chọn Biểu Đồ Theo Ngữ Cảnh</h2>
-                <p class="text-slate-400 text-lg max-w-3xl mx-auto">Không có biểu đồ nào hoàn hảo cho mọi trường hợp. Hãy chọn vũ khí dựa trên câu chuyện bạn muốn kể.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
-                
-                <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 flex flex-col justify-between">
-                    <div class="mb-4">
-                        <span class="bg-teal-500/20 text-teal-400 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Tình huống 1</span>
-                        <h3 class="text-xl font-bold text-white mt-2">Báo cáo Doanh thu & Tần suất</h3>
-                        <p class="text-sm text-slate-400 mt-2">Khi bạn cần báo cáo 2 biến số khác nhau trên cùng một nhóm sản phẩm (Vừa xem tổng Doanh thu, vừa xem Tần suất mua). Cột thể hiện độ lớn dòng tiền, Line biểu diễn tần suất dao động. Rõ ràng và tinh gọn!</p>
-                    </div>
-                    <div class="mt-auto bg-slate-900 rounded p-2">
-                        <div class="chart-container !h-52">
-                            <canvas id="comboChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 flex flex-col justify-between">
-                    <div class="mb-4">
-                        <span class="bg-orange-500/20 text-orange-400 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Tình huống 2</span>
-                        <h3 class="text-xl font-bold text-white mt-2">So sánh đột biến 2 thời điểm</h3>
-                        <p class="text-sm text-slate-400 mt-2">Bạn muốn làm nổi bật sự thay đổi của các vùng miền chỉ giữa Tháng 2 và Tháng 3? Đừng dùng biểu đồ đường thông thường. <strong>Slope Chart</strong> với độ dốc đứng chính là vũ khí chỉ ra tốc độ tăng trưởng nhảy vọt.</p>
-                    </div>
-                    <div class="mt-auto bg-slate-900 rounded p-2">
-                        <div class="chart-container !h-52">
-                            <canvas id="slopeChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 flex flex-col justify-between">
-                    <div class="mb-4">
-                        <span class="bg-green-500/20 text-green-400 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Tình huống 3</span>
-                        <h3 class="text-xl font-bold text-white mt-2">Tỷ trọng thay đổi theo thời gian</h3>
-                        <p class="text-sm text-slate-400 mt-2">Nhớ kỹ: Pie Chart chỉ dùng cho cơ cấu tĩnh. Nếu muốn thấy tỷ trọng đóng góp biến động qua chuỗi 6 tháng, bắt buộc phải dùng <strong>Stacked Column 100%</strong>.</p>
-                    </div>
-                    <div class="mt-auto bg-slate-900 rounded p-2">
-                        <div class="chart-container !h-52">
-                            <canvas id="stackedChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-slate-800/80 rounded-xl p-5 border border-purple-500/30 flex flex-col justify-between ring-1 ring-purple-500/20 shadow-lg">
-                    <div class="mb-4">
-                        <div class="flex justify-between items-center">
-                            <span class="bg-purple-500/20 text-purple-300 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Tình huống 4</span>
-                            <span class="text-[10px] text-purple-400 font-semibold uppercase tracking-widest animate-pulse">Trụ cột 4</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mt-2">Tương quan Tư vấn & Phí môi giới</h3>
-                        <p class="text-sm text-slate-400 mt-2">Bạn cần kiểm chứng xem <strong>số phút gọi điện hỗ trợ khách hàng</strong> (Trục X) có thực sự giúp <strong>doanh thu phí môi giới mang lại</strong> (Trục Y) tăng trưởng tương thích hay không? Dùng Scatter Plot để vạch trần xu hướng.</p>
-                    </div>
-                    <div class="mt-auto bg-slate-900 rounded p-2">
-                        <div class="chart-container !h-52">
-                            <canvas id="scenario4ScatterChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- IV. QUY TRÌNH 3 BƯỚC -->
-        <section class="space-y-10">
-            <div class="text-center space-y-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-blue-400">IV. Quy Trình 3 Bước Đạt "Đỉnh Cao" Trực Quan</h2>
-                <p class="text-slate-400 text-lg">Áp dụng tư duy này để thuyết phục hoàn toàn Ban Giám đốc & Khách hàng.</p>
-            </div>
-
-            <div class="flex flex-col md:flex-row justify-center items-center md:items-start gap-4 md:gap-0 mt-8">
-                
-                <div class="flex flex-col items-center w-full md:w-1/3 px-4 text-center">
-                    <div class="step-circle bg-gradient-to-br from-blue-400 to-blue-600 text-white">1</div>
-                    <h3 class="text-xl font-bold text-blue-400 mt-4 uppercase">Choose</h3>
-                    <p class="text-slate-300 mt-2 text-sm">Chọn đúng kiểu biểu đồ theo ngữ cảnh và câu chuyện dữ liệu (Dựa trên 4 trụ cột phân tích).</p>
-                </div>
-
-                <div class="connector md:block"></div>
-
-                <div class="flex flex-col items-center w-full md:w-1/3 px-4 text-center">
-                    <div class="step-circle bg-gradient-to-br from-teal-400 to-teal-600 text-white">2</div>
-                    <h3 class="text-xl font-bold text-teal-400 mt-4 uppercase">Simplify</h3>
-                    <p class="text-slate-300 mt-2 text-sm">Đơn giản hóa, tối giản thiết kế. Loại bỏ các chi tiết thừa thãi như đường lưới đậm, màu nền lòe loẹt, border rườm rà.</p>
-                </div>
-
-                <div class="connector md:block"></div>
-
-                <div class="flex flex-col items-center w-full md:w-1/3 px-4 text-center">
-                    <div class="step-circle bg-gradient-to-br from-orange-400 to-orange-600 text-white">3</div>
-                    <h3 class="text-xl font-bold text-orange-400 mt-4 uppercase">Amplify</h3>
-                    <p class="text-slate-300 mt-2 text-sm">Khuếch đại thông tin. Làm nổi bật con số đắt giá nhất bằng màu tương phản mạnh hoặc ghi chú trực tiếp lên biểu đồ.</p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- V. QUIZ SECTION -->
-        <section class="glass-card rounded-2xl p-8 border-t-8 border-teal-500 text-center space-y-6 relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-teal-500/5 to-blue-500/5"></div>
-            <div class="relative z-10 max-w-2xl mx-auto space-y-4">
-                <div class="text-5xl">🏆</div>
-                <h2 class="text-3xl font-extrabold text-white">Sẵn Sàng Thử Thách Kỹ Năng?</h2>
-                <p class="text-slate-300 leading-relaxed text-sm md:text-base">
-                    Bạn đã nắm giữ trọn bộ bí kíp trực quan hóa dữ liệu từ cơ bản đến thực chiến của khóa học! 
-                    Bây giờ là lúc chứng minh năng lực để mang về **+10 Điểm cơ bản** cùng cơ hội giật giải thưởng **Ngôi sao sáng** cực đỉnh.
+                <p class="text-slate-300 leading-relaxed text-sm md:text-base mb-6">
+                    "Bạn vừa kéo thả thành công dữ liệu vào Pivot Table và tạo ra báo cáo đầu tiên. Nhưng liệu bố cục mặc định này đã đủ tính chuyên nghiệp và sẵn sàng để gửi thẳng cho ban quản lý hoặc đối tác chưa?"
                 </p>
-                <div class="pt-2">
-                    <p class="text-xs text-slate-500">Mẹo: Hệ thống câu hỏi đã được tách thành phân hệ thi đấu riêng biệt để theo dõi tiến trình của bạn trực quan nhất!</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-7 bg-slate-950 p-4 md:p-6 rounded-xl border border-slate-800 relative shadow-2xl overflow-x-auto">
+                        <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                                <i class="fa-solid fa-file-excel text-emerald-500"></i> Pivot Table Mặc Định (Default style)
+                            </span>
+                        </div>
+                        <table class="w-full text-xs text-left text-slate-300 border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900/50">
+                                    <th class="p-3 border border-slate-800 text-slate-400 font-semibold relative">
+                                        Row Labels
+                                        <button onclick="revealHookSpot('spot-row-labels', 'Row Labels', 'Row Labels là tên mặc định cực kỳ chung chung. Trưởng phòng của bạn muốn biết cột này chứa gì, ví dụ: \'Khu vực\' hay \'Chi nhánh\' chứ không phải \'Nhãn dòng\'.')" class="absolute -top-1.5 -right-1.5 h-5 w-5 bg-red-500/90 hover:bg-red-400 rounded-full flex items-center justify-center text-white text-[10px] shadow-lg hotspot-pulse">
+                                            <i class="fa-solid fa-exclamation"></i>
+                                        </button>
+                                    </th>
+                                    <th class="p-3 border border-slate-800 text-slate-400 font-semibold relative">
+                                        Sum of Revenue
+                                        <button onclick="revealHookSpot('spot-sum', 'Sum of Revenue', '\'Sum of Revenue\' là tên do Excel tự gán. Đối với ban giám đốc, một cụm từ thuần Việt như \'Doanh thu\' hoặc \'Doanh số (VND)\' sẽ rõ ràng và thân thiện hơn nhiều.')" class="absolute -top-1.5 -right-1.5 h-5 w-5 bg-red-500/90 hover:bg-red-400 rounded-full flex items-center justify-center text-white text-[10px] shadow-lg hotspot-pulse">
+                                            <i class="fa-solid fa-exclamation"></i>
+                                        </button>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 border border-slate-800">North</td>
+                                    <td class="p-3 border border-slate-800 font-mono text-right relative">
+                                        1250000
+                                        <button onclick="revealHookSpot('spot-format', 'Định dạng số', 'Số liệu thô thiếu dấu phân tách hàng nghìn (1,250,000) và đơn vị tiền tệ sẽ khiến người xem tốn thời gian nhẩm đếm từng số 0. Rất dễ gây nhầm lẫn khi đọc nhanh.')" class="absolute -top-1.5 -right-1.5 h-5 w-5 bg-red-500/90 hover:bg-red-400 rounded-full flex items-center justify-center text-white text-[10px] shadow-lg hotspot-pulse">
+                                            <i class="fa-solid fa-exclamation"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 border border-slate-800">South</td>
+                                    <td class="p-3 border border-slate-800 font-mono text-right">980000</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 border border-slate-800">East</td>
+                                    <td class="p-3 border border-slate-800 font-mono text-right">670000</td>
+                                </tr>
+                                <tr class="bg-slate-900/40 font-bold text-white relative">
+                                    <td class="p-3 border border-slate-800">Grand Total</td>
+                                    <td class="p-3 border border-slate-800 font-mono text-right relative">
+                                        2900000
+                                        <button onclick="revealHookSpot('spot-layout', 'Bố cục tổng quan', 'Bố cục kiểu mặc định (Compact) dồn mọi cấp bậc dữ liệu vào một cột. Trong một số trường hợp, kiểu Outline hoặc Tabular sẽ trình bày cấu trúc cây mạch lạc hơn nhiều.')" class="absolute -top-1.5 -right-1.5 h-5 w-5 bg-red-500/90 hover:bg-red-400 rounded-full flex items-center justify-center text-white text-[10px] shadow-lg hotspot-pulse">
+                                            <i class="fa-solid fa-exclamation"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-4">
+                        <div id="hook-tip-box" class="bg-slate-800/80 border border-slate-700/50 p-5 rounded-xl min-h-[180px] flex flex-col justify-center items-center text-center">
+                            <i class="fa-solid fa-magnifying-glass text-3xl text-slate-500 mb-3"></i>
+                            <p class="text-sm text-slate-300">Click vào các nút cảnh báo màu đỏ <span class="text-red-400 font-bold"><i class="fa-solid fa-exclamation-circle"></i></span> trên bảng để phát hiện các lỗi thiết kế.</p>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button id="btn-next-1" disabled class="bg-slate-800 text-slate-500 px-6 py-3 rounded-xl font-bold text-sm cursor-not-allowed flex items-center gap-2 transition-all duration-300">
+                                Tiếp tục <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </section>
+        </div>
+
+        <div id="screen-2" class="slide-enter hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500"></div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-800 text-emerald-400">PHẦN 2</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Thay đổi phép tính trong Values</h2>
+                </div>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
+                    "Vùng <strong>Values</strong> không chỉ đơn thuần dùng để tính tổng (SUM). Pivot Table hỗ trợ đa dạng phép tính để khai thác dữ liệu dưới nhiều góc độ khác nhau từ một nguồn duy nhất."
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-4">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Chọn phương thức tính toán:</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-1 gap-3">
+                            <button onclick="calculateValues(event, 'SUM')" class="calc-btn active bg-emerald-600 hover:bg-emerald-500 border border-emerald-500/30 text-white text-left p-3.5 rounded-xl flex items-center justify-between transition-all">
+                                <span class="flex items-center gap-2 font-semibold text-sm">
+                                    <i class="fa-solid fa-plus-minus text-emerald-400"></i> SUM (Tính tổng)
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-xs opacity-75"></i>
+                            </button>
+                            <button onclick="calculateValues(event, 'COUNT')" class="calc-btn bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-300 text-left p-3.5 rounded-xl flex items-center justify-between transition-all">
+                                <span class="flex items-center gap-2 font-semibold text-sm">
+                                    <i class="fa-solid fa-arrow-up-9-1 text-sky-400"></i> COUNT (Đếm số dòng)
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-xs opacity-75"></i>
+                            </button>
+                            <button onclick="calculateValues(event, 'AVERAGE')" class="calc-btn bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-300 text-left p-3.5 rounded-xl flex items-center justify-between transition-all">
+                                <span class="flex items-center gap-2 font-semibold text-sm">
+                                    <i class="fa-solid fa-chart-line text-yellow-400"></i> AVERAGE (Trung bình)
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-xs opacity-75"></i>
+                            </button>
+                            <button onclick="calculateValues(event, 'MAX')" class="calc-btn bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-300 text-left p-3.5 rounded-xl flex items-center justify-between transition-all">
+                                <span class="flex items-center gap-2 font-semibold text-sm">
+                                    <i class="fa-solid fa-arrow-up-wide-short text-red-400"></i> MAX (Lớn nhất)
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-xs opacity-75"></i>
+                            </button>
+                            <button onclick="calculateValues(event, 'MIN')" class="calc-btn bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-300 text-left p-3.5 rounded-xl flex items-center justify-between transition-all">
+                                <span class="flex items-center gap-2 font-semibold text-sm">
+                                    <i class="fa-solid fa-arrow-down-wide-short text-teal-400"></i> MIN (Nhỏ nhất)
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-xs opacity-75"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                            <span class="text-[10px] font-bold text-slate-400 block mb-3 uppercase tracking-wider">Bộ dữ liệu gốc:</span>
+                            <div class="grid grid-cols-4 gap-2 text-center text-xs pb-2 border-b border-slate-800 text-slate-400 font-bold">
+                                <div>Khu vực</div><div>Hàng hóa</div><div>Doanh thu</div><div>Giao dịch</div>
+                            </div>
+                            <div class="divide-y divide-slate-900 text-xs font-mono">
+                                <div class="grid grid-cols-4 gap-2 py-2 text-center">
+                                    <span class="text-slate-300">North</span><span>Laptop</span><span class="text-emerald-400">100</span><span>#001</span>
+                                </div>
+                                <div class="grid grid-cols-4 gap-2 py-2 text-center">
+                                    <span class="text-slate-300">North</span><span>Phone</span><span class="text-emerald-400">200</span><span>#002</span>
+                                </div>
+                                <div class="grid grid-cols-4 gap-2 py-2 text-center">
+                                    <span class="text-slate-300">South</span><span>Phone</span><span class="text-emerald-400">300</span><span>#003</span>
+                                </div>
+                                <div class="grid grid-cols-4 gap-2 py-2 text-center">
+                                    <span class="text-slate-300">South</span><span>Laptop</span><span class="text-emerald-400">400</span><span>#004</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-750 p-4 rounded-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sky-400 uppercase tracking-widest"><i class="fa-solid fa-calculator"></i> Kết quả báo cáo:</span>
+                                <span id="current-calc-title" class="text-xs font-semibold px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded border border-emerald-500/20">SUM</span>
+                            </div>
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-950/80">
+                                        <th class="p-2 border border-slate-850 text-slate-400">Khu vực</th>
+                                        <th id="calc-column-header" class="p-2 border border-slate-850 text-slate-400 text-right">Sum of Revenue</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="calc-table-body" class="font-mono">
+                                    <tr>
+                                        <td class="p-2 border border-slate-850">North</td>
+                                        <td class="p-2 border border-slate-850 text-right font-bold text-white">300</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border border-slate-850">South</td>
+                                        <td class="p-2 border border-slate-850 text-right font-bold text-white">700</td>
+                                    </tr>
+                                    <tr class="bg-slate-950/50 font-bold text-slate-100">
+                                        <td class="p-2 border border-slate-850">Grand Total</td>
+                                        <td id="calc-grand-total" class="p-2 border border-slate-850 text-right text-emerald-400">1000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-800/80 pt-6 mt-8">
+                    <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl">
+                        <div class="flex gap-3">
+                            <div class="text-sky-500 text-lg mt-0.5"><i class="fa-solid fa-circle-question"></i></div>
+                            <div class="space-y-4 flex-1">
+                                <p class="text-sm font-semibold text-white">CEO hỏi: "Có bao nhiêu giao dịch phát sinh tại từng khu vực trong tháng qua?" Bạn nên lựa chọn phép tính nào ở Values?</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <button onclick="checkSec2Quiz(event, 'A')" class="sec2-quiz-btn flex items-center justify-between p-3 rounded-lg border border-slate-800 hover:bg-slate-900/50 text-xs font-semibold text-slate-300 text-left transition-all">
+                                        <span>A. SUM (Doanh thu)</span>
+                                        <i class="fa-regular fa-circle text-slate-600"></i>
+                                    </button>
+                                    <button onclick="checkSec2Quiz(event, 'B')" class="sec2-quiz-btn flex items-center justify-between p-3 rounded-lg border border-slate-800 hover:bg-slate-900/50 text-xs font-semibold text-slate-300 text-left transition-all">
+                                        <span>B. COUNT (Đếm số dòng)</span>
+                                        <i class="fa-regular fa-circle text-slate-600"></i>
+                                    </button>
+                                    <button onclick="checkSec2Quiz(event, 'C')" class="sec2-quiz-btn flex items-center justify-between p-3 rounded-lg border border-slate-800 hover:bg-slate-900/50 text-xs font-semibold text-slate-300 text-left transition-all">
+                                        <span>C. AVERAGE (Trung bình)</span>
+                                        <i class="fa-regular fa-circle text-slate-600"></i>
+                                    </button>
+                                    <button onclick="checkSec2Quiz(event, 'D')" class="sec2-quiz-btn flex items-center justify-between p-3 rounded-lg border border-slate-800 hover:bg-slate-900/50 text-xs font-semibold text-slate-300 text-left transition-all">
+                                        <span>D. MAX (Giá trị lớn nhất)</span>
+                                        <i class="fa-regular fa-circle text-slate-600"></i>
+                                    </button>
+                                </div>
+                                <div id="sec2-quiz-feedback" class="text-xs transition-all duration-300 hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800/60 mt-6">
+                    <button onclick="prevScreen()" class="bg-slate-800 text-slate-300 hover:bg-slate-700 px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </button>
+                    <button id="btn-next-2" disabled class="bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all">
+                        Tiếp tục <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-3" class="slide-enter hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-yellow-500"></div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-800 text-yellow-400">PHẦN 3</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Đổi tên trường hiển thị trong báo cáo</h2>
+                </div>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
+                    "Các tiêu đề cột tự động của Excel như <strong>'Sum of Revenue'</strong> hay <strong>'Average of Profit'</strong> rất dài dòng và kém thân thiện. Đổi tên cột là bước cơ bản giúp báo cáo trông có tổ chức hơn."
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Nhập tên mới hoặc chọn gợi ý:</label>
+                                <div class="relative">
+                                    <input type="text" id="custom-field-name" oninput="updateFieldNameLive(this.value)" placeholder="Nhập tên cột..." class="w-full bg-slate-900 text-white border border-slate-700 rounded-lg px-3 py-2.5 text-xs focus:ring-1 focus:ring-yellow-500 focus:outline-none pr-10">
+                                    <button onclick="clearFieldInput()" class="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Gợi ý chuyên nghiệp:</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="selectSuggestedName('Total Revenue')" class="suggest-btn bg-slate-900 hover:bg-slate-800 border border-slate-850 px-2.5 py-1.5 rounded text-[11px] font-semibold text-slate-300 transition-all">Total Revenue</button>
+                                    <button onclick="selectSuggestedName('Revenue (VND)')" class="suggest-btn bg-slate-900 hover:bg-slate-800 border border-slate-850 px-2.5 py-1.5 rounded text-[11px] font-semibold text-slate-300 transition-all">Revenue (VND)</button>
+                                    <button onclick="selectSuggestedName('Doanh thu')" class="suggest-btn bg-slate-900 hover:bg-slate-800 border border-slate-850 px-2.5 py-1.5 rounded text-[11px] font-semibold text-slate-300 transition-all">Doanh thu</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="rename-feedback-box" class="hidden bg-emerald-950/20 border border-emerald-800/40 p-4 rounded-xl text-emerald-400 text-xs flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check mt-0.5"></i>
+                            <div>
+                                <span class="font-bold block mb-1">Rất tốt!</span>
+                                Tiêu đề ngắn gọn giúp các cột hiển thị cân đối và giữ độ rộng tối thiểu, đặc biệt hữu ích cho các báo cáo ngang nhiều cột.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 relative shadow-2xl">
+                            <span class="text-[10px] text-slate-400 font-bold block mb-3 uppercase tracking-wider">Mô phỏng Pivot Table trên Excel</span>
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-900/50">
+                                        <th class="p-3 border border-slate-800 text-slate-400 font-semibold w-1/2">Region</th>
+                                        <th class="p-3 border border-slate-800 text-slate-400 font-semibold text-right w-1/2 bg-yellow-950/10 transition-all">
+                                            <span id="excel-sum-header" class="text-yellow-400 font-bold underline decoration-dotted decoration-yellow-500">Sum of Revenue</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 border border-slate-800">North</td>
+                                        <td class="p-3 border border-slate-800 font-mono text-right text-slate-300">1,250,000</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 border border-slate-800">South</td>
+                                        <td class="p-3 border border-slate-800 font-mono text-right text-slate-300">980,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800/60 mt-6">
+                    <button onclick="prevScreen()" class="bg-slate-800 text-slate-300 hover:bg-slate-700 px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </button>
+                    <button id="btn-next-3" disabled class="bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all">
+                        Tiếp tục <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-4" class="slide-enter hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-800 text-indigo-400">PHẦN 4</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Thay đổi bố cục Pivot Table (Report Layout)</h2>
+                </div>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
+                    "Pivot Table hỗ trợ 3 dạng bố cục chính. Việc chuyển đổi linh hoạt giúp bạn tổ chức dữ liệu đa cấp từ tối giản đến dạng bảng dữ liệu chi tiết."
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-4 space-y-4">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Chọn kiểu Layout:</span>
+                        <div class="flex flex-col gap-2.5">
+                            <button id="layout-btn-compact" onclick="changeLayout('compact')" class="layout-btn border border-indigo-500 bg-indigo-600/20 text-indigo-300 p-3 rounded-xl text-left text-xs font-bold flex items-center justify-between transition-all">
+                                <span><i class="fa-solid fa-compress mr-2"></i> Compact Form (Bố cục thu gọn)</span>
+                                <i class="fa-solid fa-circle-check"></i>
+                            </button>
+                            <button id="layout-btn-outline" onclick="changeLayout('outline')" class="layout-btn border border-slate-800 bg-slate-850 text-slate-300 p-3 rounded-xl text-left text-xs font-bold flex items-center justify-between transition-all">
+                                <span><i class="fa-solid fa-diagram-project mr-2"></i> Outline Form (Bố cục đường bao)</span>
+                                <i class="fa-regular fa-circle"></i>
+                            </button>
+                            <button id="layout-btn-tabular" onclick="changeLayout('tabular')" class="layout-btn border border-slate-800 bg-slate-850 text-slate-300 p-3 rounded-xl text-left text-xs font-bold flex items-center justify-between transition-all">
+                                <span><i class="fa-solid fa-table-cells mr-2"></i> Tabular Form (Bố cục dạng bảng)</span>
+                                <i class="fa-regular fa-circle"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                            <span class="text-[10px] font-bold text-slate-400 block mb-1 uppercase">Đặc điểm nổi bật:</span>
+                            <p id="layout-description" class="text-xs text-slate-300 leading-relaxed">
+                                Thu gọn tối đa bề rộng bảng báo cáo bằng cách xếp lồng các nhóm dữ liệu phân cấp (Region và Product) trong cùng 1 cột đầu tiên.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-2xl">
+                            <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-3 block"><i class="fa-solid fa-eye"></i> Mô phỏng giao diện báo cáo:</span>
+                            <div class="overflow-x-auto">
+                                <table id="layout-table" class="w-full text-xs text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-900/50">
+                                            <th class="p-2.5 border border-slate-800 text-slate-400 font-semibold">Row Labels</th>
+                                            <th class="p-2.5 border border-slate-800 text-slate-400 font-semibold text-right">Doanh thu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="bg-slate-900/30 font-bold"><td class="p-2.5 border border-slate-800">North</td><td class="p-2.5 border border-slate-800 text-right">2,750,000</td></tr>
+                                        <tr><td class="p-2.5 border border-slate-800 pl-6 text-slate-400">Laptop</td><td class="p-2.5 border border-slate-800 text-right font-mono">1,250,000</td></tr>
+                                        <tr><td class="p-2.5 border border-slate-800 pl-6 text-slate-400">Phone</td><td class="p-2.5 border border-slate-800 text-right font-mono">1,500,000</td></tr>
+                                        <tr class="bg-slate-900/30 font-bold"><td class="p-2.5 border border-slate-800">South</td><td class="p-2.5 border border-slate-800 text-right">980,000</td></tr>
+                                        <tr><td class="p-2.5 border border-slate-800 pl-6 text-slate-400">Phone</td><td class="p-2.5 border border-slate-800 text-right font-mono">980,000</td></tr>
+                                        <tr class="bg-slate-900/40 font-bold text-white"><td class="p-2.5 border border-slate-800">Grand Total</td><td class="p-2.5 border border-slate-800 text-right font-mono">3,730,000</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 border border-slate-800 rounded-xl">
+                            <div class="flex gap-2.5">
+                                <div class="text-indigo-400 text-sm mt-0.5"><i class="fa-solid fa-lightbulb"></i></div>
+                                <div class="space-y-3 flex-1">
+                                    <p class="text-xs font-semibold text-slate-300">Đố vui: Bố cục nào chia các trường dữ liệu thành các cột độc lập riêng biệt và có cấu trúc hiển thị giống với bảng phẳng (flat table) truyền thống nhất?</p>
+                                    <div class="flex gap-3">
+                                        <button id="layout-quiz-a" onclick="answerLayoutQuiz('A')" class="flex-1 bg-slate-900 hover:bg-slate-850 p-2.5 rounded-lg border border-slate-800 text-center text-xs font-bold text-slate-300 transition-all">Compact</button>
+                                        <button id="layout-quiz-b" onclick="answerLayoutQuiz('B')" class="flex-1 bg-slate-900 hover:bg-slate-850 p-2.5 rounded-lg border border-slate-800 text-center text-xs font-bold text-slate-300 transition-all">Outline</button>
+                                        <button id="layout-quiz-c" onclick="answerLayoutQuiz('C')" class="flex-1 bg-slate-900 hover:bg-slate-850 p-2.5 rounded-lg border border-slate-800 text-center text-xs font-bold text-slate-300 transition-all">Tabular</button>
+                                    </div>
+                                    <div id="layout-quiz-feedback" class="text-xs hidden transition-all duration-300"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800/60 mt-6">
+                    <button onclick="prevScreen()" class="bg-slate-800 text-slate-300 hover:bg-slate-700 px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </button>
+                    <button id="btn-next-4" disabled class="bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all">
+                        Tiếp tục <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-5" class="slide-enter hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-pink-500"></div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-800 text-pink-400">PHẦN 5</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Subtotal và Grand Total</h2>
+                </div>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
+                    "Theo mặc định, Pivot Table tự động hiển thị Tổng cộng phụ (Subtotal) cho các nhóm danh mục và Tổng cộng tổng (Grand Total) ở dòng cuối. Tuy nhiên, bạn hoàn toàn có thể chủ động Bật/Tắt các thông số này."
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                            <span class="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">Cấu hình hiển thị:</span>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3 bg-slate-900 rounded-lg border border-slate-800">
+                                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-300">
+                                        <i class="fa-solid fa-calculator text-pink-400"></i> Hiển thị Subtotals
+                                    </div>
+                                    <button id="btn-toggle-subtotals" onclick="toggleSubtotals()" class="bg-emerald-600 border border-emerald-500/30 text-white font-bold text-[10px] px-3 py-1 rounded-md uppercase tracking-wider transition-all">BẬT</button>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 bg-slate-900 rounded-lg border border-slate-800">
+                                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-300">
+                                        <i class="fa-solid fa-sigma text-indigo-400"></i> Hiển thị Grand Totals
+                                    </div>
+                                    <button id="btn-toggle-grandtotals" onclick="toggleGrandTotals()" class="bg-emerald-600 border border-emerald-500/30 text-white font-bold text-[10px] px-3 py-1 rounded-md uppercase tracking-wider transition-all">BẬT</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-pink-950/20 border border-pink-900/35 p-5 rounded-xl space-y-3">
+                            <div class="flex gap-2">
+                                <i class="fa-solid fa-circle-info text-pink-400 text-base mt-0.5"></i>
+                                <span class="text-xs font-bold text-white">Mẹo Thực Chiến tại PHS</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                "Khi cần chuẩn bị một danh sách dữ liệu có thứ bậc sạch sẽ để nạp dữ liệu (import) hoặc chuyển tiếp sang các công cụ Business Intelligence (BI), việc chủ động TẮT Subtotals và Grand Totals giúp dữ liệu phẳng hơn, không bị lặp thừa dòng tổng số."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 shadow-2xl relative">
+                            <span class="text-[10px] text-slate-400 font-bold block mb-3 uppercase tracking-wider">Xem trước thay đổi hiển thị:</span>
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-900/50">
+                                        <th class="p-3 border border-slate-800 text-slate-400 font-semibold">Region</th>
+                                        <th class="p-3 border border-slate-800 text-slate-400 font-semibold text-right">Doanh thu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 border border-slate-800">North</td>
+                                        <td class="p-3 border border-slate-800 font-mono text-right text-slate-300">500,000</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 border border-slate-800">South</td>
+                                        <td class="p-3 border border-slate-800 font-mono text-right text-slate-300">300,000</td>
+                                    </tr>
+                                    <tr id="preview-row-subtotal" class="bg-pink-950/25 text-pink-300 font-bold transition-all">
+                                        <td class="p-3 border border-slate-800">Subtotal</td>
+                                        <td class="p-3 border border-slate-800 font-mono text-right">800,000</td>
+                                    </tr>
+                                    <tr id="preview-row-grandtotal" class="bg-indigo-950/25 text-indigo-300 font-bold transition-all">
+                                        <td class="p-3 border border-slate-800">Grand Total</td>
+                                        <td class="p-3 border border-slate-800 font-mono text-right">800,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800/60 mt-6">
+                    <button onclick="prevScreen()" class="bg-slate-800 text-slate-300 hover:bg-slate-700 px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </button>
+                    <button id="btn-next-5" onclick="nextScreen()" class="bg-sky-600 hover:bg-sky-500 text-white px-6 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 transition-all">
+                        Tiếp tục <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-6" class="slide-enter hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-sky-500"></div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-800 text-sky-400">PHẦN 6: SIMULATION</span>
+                        <h2 class="text-xl md:text-2xl font-bold mt-2 text-white">Chỉnh sửa báo cáo thực tế</h2>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
+                        <span class="text-[10px] uppercase font-bold text-slate-500">Tiến trình giả lập:</span>
+                        <span id="sim-step-indicator" class="text-xs font-black text-sky-400">Bước 1/3</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 p-4 border border-slate-850 rounded-xl mb-6">
+                    <div class="flex items-start gap-3">
+                        <div class="h-6 w-6 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-bold mt-0.5"><i class="fa-solid fa-circle-play"></i></div>
+                        <div>
+                            <span class="text-xs font-bold text-white block mb-0.5">Yêu cầu từ quản lý:</span>
+                            <p id="sim-instruction" class="text-xs text-slate-300 leading-relaxed">
+                                Nhấn vào tiêu đề cột <strong class="text-sky-400 underline">"Sum of Revenue"</strong> để mở trình tùy chọn phép tính và đổi sang <strong class="text-sky-400">Average</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden shadow-2xl">
+                    <div class="bg-slate-900 px-4 py-2 flex items-center gap-2 border-b border-slate-800 text-xs">
+                        <div class="flex gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80 block"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/80 block"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80 block"></span>
+                        </div>
+                        <span class="h-4 w-[1px] bg-slate-850 mx-2"></span>
+                        <div class="flex items-center gap-1.5 text-slate-400">
+                            <i class="fa-solid fa-file-excel text-emerald-500"></i>
+                            <span class="font-bold text-[11px] text-slate-300">BaoCaoDoanhThu_PHS.xlsx</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 overflow-x-auto">
+                        <table class="w-full text-xs text-left border-collapse border border-slate-800">
+                            <thead>
+                                <tr class="bg-slate-900/60">
+                                    <th class="p-3 border border-slate-800 text-slate-400 font-semibold">Row Labels</th>
+                                    <th id="sim-table-header" class="p-3 border border-slate-800 font-bold text-right cursor-pointer bg-sky-500/10 text-sky-300 hover:bg-sky-500/20 transition-all relative">
+                                        Sum of Revenue
+                                        <div id="sim-spot-1" class="absolute -top-1 -right-1 h-3 w-3 bg-sky-500 rounded-full hotspot-pulse"></div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="sim-table-body">
+                                <tr class="hover:bg-slate-900/10">
+                                    <td class="p-3 border border-slate-800">North</td>
+                                    <td id="sim-val-north" class="p-3 border border-slate-800 font-mono text-right text-slate-300">1,250,000</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/10">
+                                    <td class="p-3 border border-slate-800">South</td>
+                                    <td id="sim-val-south" class="p-3 border border-slate-800 font-mono text-right text-slate-300">980,000</td>
+                                </tr>
+                                <tr id="sim-row-grandtotal" class="bg-slate-900/40 font-bold text-white">
+                                    <td class="p-3 border border-slate-800">Grand Total</td>
+                                    <td id="sim-val-grand" class="p-3 border border-slate-800 font-mono text-right text-emerald-400">2,230,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="sim-calc-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+                    <div class="bg-slate-900 border border-slate-850 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl slide-enter">
+                        <div class="bg-slate-950 px-5 py-4 border-b border-slate-850 flex justify-between items-center">
+                            <span class="text-xs font-bold text-white flex items-center gap-2"><i class="fa-solid fa-sliders text-sky-400"></i> Value Field Settings</span>
+                            <button onclick="closeSimModal()" class="text-slate-500 hover:text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <p class="text-xs text-slate-400">Chọn phương thức tính toán cho trường dữ liệu:</p>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border border-slate-850">
+                                    <span class="text-xs text-slate-400">Sum</span>
+                                    <span class="text-slate-600"><i class="fa-regular fa-circle"></i></span>
+                                </div>
+                                <div onclick="selectSimAverage()" class="flex items-center justify-between p-3 bg-sky-500/10 rounded-xl border border-sky-500/30 cursor-pointer hover:bg-sky-500/20 transition-all">
+                                    <span class="text-xs font-semibold text-sky-300">Average</span>
+                                    <span class="text-sky-400"><i class="fa-solid fa-circle-dot"></i></span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border border-slate-850">
+                                    <span class="text-xs text-slate-400">Count</span>
+                                    <span class="text-slate-600"><i class="fa-regular fa-circle"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sim-rename-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+                    <div class="bg-slate-900 border border-slate-850 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl slide-enter">
+                        <div class="bg-slate-950 px-5 py-4 border-b border-slate-850 flex justify-between items-center">
+                            <span class="text-xs font-bold text-white flex items-center gap-2"><i class="fa-solid fa-pen text-yellow-400"></i> Đổi tên cột</span>
+                            <button onclick="closeSimModal()" class="text-slate-500 hover:text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Nhập tên hiển thị mới:</label>
+                                <input type="text" id="sim-input-name" placeholder="Average of Revenue" class="w-full bg-slate-950 text-white border border-slate-800 rounded-lg px-3 py-2.5 text-xs focus:ring-1 focus:ring-yellow-500 focus:outline-none">
+                            </div>
+                            <div class="space-y-2">
+                                <span class="text-[10px] text-slate-500 font-bold block uppercase tracking-wider">Tên chuyên nghiệp gợi ý:</span>
+                                <button onclick="applySimName('Doanh thu')" class="w-full bg-slate-950 hover:bg-slate-850 border border-slate-850 text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-slate-300 flex justify-between items-center transition-all">
+                                    <span>Doanh thu</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px] opacity-70"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sim-design-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+                    <div class="bg-slate-900 border border-slate-850 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl slide-enter">
+                        <div class="bg-slate-950 px-5 py-4 border-b border-slate-850 flex justify-between items-center">
+                            <span class="text-xs font-bold text-white flex items-center gap-2"><i class="fa-solid fa-palette text-indigo-400"></i> Design Options</span>
+                            <button onclick="closeSimModal()" class="text-slate-500 hover:text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Grand Totals Configuration:</span>
+                            <button onclick="applySimGrandTotals('off')" class="w-full bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-left p-3 rounded-lg text-xs font-semibold text-indigo-300 flex justify-between items-center transition-all">
+                                <span>Off for Rows and Columns (Tắt tất cả)</span>
+                                <i class="fa-solid fa-chevron-right text-[10px] opacity-75"></i>
+                            </button>
+                            <button class="w-full bg-slate-950 border border-slate-850 text-left p-3 rounded-lg text-xs font-semibold text-slate-500 flex justify-between items-center cursor-not-allowed">
+                                <span>On for Rows and Columns</span>
+                                <i class="fa-solid fa-chevron-right text-[10px] opacity-25"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800/60 mt-6">
+                    <button onclick="prevScreen()" class="bg-slate-800 text-slate-300 hover:bg-slate-700 px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </button>
+                    <button id="btn-next-6" disabled class="bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all">
+                        Tiếp tục <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-7" class="slide-enter hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-yellow-500"></div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-800 text-yellow-400">PHẦN 7</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Thử Thách: Báo cáo trình Ban Giám Đốc</h2>
+                </div>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
+                    "Bạn sắp sửa gửi báo cáo Pivot Table tổng doanh số cho Ban Giám Đốc. Để đảm bảo chuyên nghiệp nhất, bạn cần thực hiện những bước tùy chỉnh nào sau đây?"
+                </p>
+
+                <div class="bg-slate-950 p-6 rounded-xl border border-slate-850 space-y-4">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Chọn các phương án đúng:</span>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div onclick="toggleChallengeOption(0)" id="challenge-opt-0" class="challenge-opt flex items-start gap-3 p-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl cursor-pointer transition-all">
+                            <span class="text-slate-600 mt-0.5"><i class="fa-regular fa-square text-lg"></i></span>
+                            <div>
+                                <span class="text-xs font-bold text-white block mb-0.5">Đổi tên trường hiển thị</span>
+                                <span class="text-[11px] text-slate-400 block">Thay đổi 'Sum of...' sang cụm từ thuần Việt rõ nghĩa.</span>
+                            </div>
+                        </div>
+
+                        <div onclick="toggleChallengeOption(1)" id="challenge-opt-1" class="challenge-opt flex items-start gap-3 p-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl cursor-pointer transition-all">
+                            <span class="text-slate-600 mt-0.5"><i class="fa-regular fa-square text-lg"></i></span>
+                            <div>
+                                <span class="text-xs font-bold text-white block mb-0.5">Định dạng số hiển thị</span>
+                                <span class="text-[11px] text-slate-400 block">Thêm các dấu phân cách hàng nghìn và đơn vị tiền tệ rõ ràng.</span>
+                            </div>
+                        </div>
+
+                        <div onclick="toggleChallengeOption(2)" id="challenge-opt-2" class="challenge-opt flex items-start gap-3 p-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl cursor-pointer transition-all">
+                            <span class="text-slate-600 mt-0.5"><i class="fa-regular fa-square text-lg"></i></span>
+                            <div>
+                                <span class="text-xs font-bold text-white block mb-0.5">Lựa chọn Layout phù hợp</span>
+                                <span class="text-[11px] text-slate-400 block">Sử dụng Compact, Outline hoặc Tabular tùy theo cấu trúc dữ liệu.</span>
+                            </div>
+                        </div>
+
+                        <div onclick="toggleChallengeOption(3)" id="challenge-opt-3" class="challenge-opt flex items-start gap-3 p-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl cursor-pointer transition-all">
+                            <span class="text-slate-600 mt-0.5"><i class="fa-regular fa-square text-lg"></i></span>
+                            <div>
+                                <span class="text-xs font-bold text-white block mb-0.5">Tắt máy tính nghỉ ngơi</span>
+                                <span class="text-[11px] text-slate-400 block">Giải pháp hài hước giúp xả stress, không giúp ích thiết kế báo cáo.</span>
+                            </div>
+                        </div>
+
+                        <div onclick="toggleChallengeOption(4)" id="challenge-opt-4" class="challenge-opt flex items-start gap-3 p-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl cursor-pointer transition-all">
+                            <span class="text-slate-600 mt-0.5"><i class="fa-regular fa-square text-lg"></i></span>
+                            <div>
+                                <span class="text-xs font-bold text-white block mb-0.5">Điều chỉnh hiển thị Grand Total</span>
+                                <span class="text-[11px] text-slate-400 block">Bật hoặc tắt dòng tổng cộng để bố cục báo cáo được tối giản hơn.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="challenge-feedback" class="hidden text-xs p-4 rounded-xl transition-all duration-300"></div>
+
+                    <div class="flex justify-center pt-4">
+                        <button onclick="submitChallenge()" class="bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold px-8 py-3 rounded-xl text-xs transition-all">Nộp bài kiểm tra</button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800/60 mt-6">
+                    <button onclick="prevScreen()" class="bg-slate-800 text-slate-300 hover:bg-slate-700 px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </button>
+                    <button id="btn-next-7" disabled class="bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all">
+                        Tiếp tục <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-8" class="slide-enter hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 relative overflow-hidden text-center">
+                <div class="absolute top-0 left-0 w-2 h-full bg-gold-500"></div>
+                
+                <div class="mb-6">
+                    <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-gold-500/10 text-gold-400 text-3xl mb-4 relative">
+                        <i class="fa-solid fa-medal"></i>
+                        <span class="absolute -top-1 -right-1 h-3 w-3 bg-emerald-500 rounded-full"></span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-black text-white">Tuyệt vời! Bạn đã hoàn thành!</h2>
+                    <p class="text-slate-400 text-xs md:text-sm mt-1">Chúc mừng bạn đã chinh phục thành công Module 4</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto my-8 text-left">
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                        <span class="text-xs font-bold text-sky-400 block mb-3 uppercase tracking-wider"><i class="fa-solid fa-list-check"></i> Tóm tắt kiến thức cốt lõi</span>
+                        <ul class="space-y-2.5 text-xs text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                                <span><strong>Values Settings:</strong> Có thể chuyển đổi SUM, COUNT, AVERAGE linh hoạt.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                                <span><strong>Đổi tên cột:</strong> Trực tiếp xóa bỏ 'Sum of...' để báo cáo rõ ràng hơn.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                                <span><strong>Layouts đa dạng:</strong> Chuyển Compact sang Outline hoặc Tabular dễ dàng.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                                <span><strong>Subtotal & Grand Total:</strong> Dễ dàng Bật/Tắt để phục vụ việc chiết xuất dữ liệu.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-gold-400 block mb-2 uppercase tracking-wider"><i class="fa-solid fa-trophy"></i> Thành tích của bạn</span>
+                            <div class="space-y-2">
+                                <p class="text-xs text-slate-400">Bạn đã hoàn thành xuất sắc các phần thực hành tương tác và tích lũy được:</p>
+                                <div class="flex items-center gap-3">
+                                    <span id="final-score" class="text-2xl font-black text-gold-400">15 Điểm</span>
+                                    <span class="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 font-bold">Lưu quỹ điểm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-slate-850 flex items-center gap-3">
+                            <div class="h-10 w-10 rounded-full bg-gold-500/10 text-gold-400 flex items-center justify-center text-xl border border-gold-500/30">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-white block">Pivot Customizer</span>
+                                <span class="text-[10px] text-slate-400 block">Đã được mở khóa thành công</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-400 italic max-w-lg mx-auto mb-6">
+                    "Pivot Table không chỉ dừng lại ở phân tích. Tùy biến thông minh sẽ biến các con số thô thành dữ liệu thông tin vô giá cho các cấp quản lý tại PHS."
+                </p>
+
+                <div class="flex justify-center">
+                    <button onclick="resetLesson()" class="bg-slate-800 text-slate-300 hover:bg-slate-700 px-6 py-3 rounded-xl font-bold text-xs flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> Ôn tập lại từ đầu
+                    </button>
+                </div>
+            </div>
+        </div>
 
     </main>
 
-    <footer class="border-t border-slate-800 py-8 text-center text-slate-500 text-sm mt-12">
-        <p>Micro-learning project 2026 • AI & Data Foundation</p>
+    <footer class="bg-slate-950 border-t border-slate-900 py-4 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+            <span class="text-[10px] text-slate-500 font-semibold tracking-wider">PHU HUNG SECURITIES © 2026</span>
+            <span class="text-[10px] text-slate-500 font-semibold">DỰ ÁN MICRO-LEARNING - AI & DATA FOUNDATION</span>
+        </div>
     </footer>
 
     <script>
-        function togglePillarDetail(panelId) {
-            const panels = ['comp-panel', 'dist-panel', 'comp-set-panel', 'rel-panel'];
-            panels.forEach(p => {
-                const el = document.getElementById(p);
-                if (p === panelId) {
-                    el.classList.toggle('hidden');
-                    if (!el.classList.contains('hidden')) {
-                        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    }
-                } else {
-                    el.classList.add('hidden');
-                }
-            });
-        }
+        let currentScreen = 1;
+        let score = 0;
+        let badgeUnlocked = false;
 
-        function closeAllPanels() {
-            const panels = ['comp-panel', 'dist-panel', 'comp-set-panel', 'rel-panel'];
-            panels.forEach(p => {
-                document.getElementById(p).classList.add('hidden');
-            });
-        }
-
-        const wrapLabel = (label, maxChars) => {
-            if (typeof label !== 'string' || label.length <= maxChars) return label;
-            const words = label.split(' ');
-            const lines = [];
-            let currentLine = '';
-            for (let i = 0; i < words.length; i++) {
-                const word = words[i];
-                if ((currentLine + word).length > maxChars) {
-                    if (currentLine !== '') {
-                        lines.push(currentLine.trim());
-                        currentLine = word + ' ';
-                    } else {
-                        lines.push(word);
-                        currentLine = '';
-                    }
-                } else {
-                    currentLine += word + ' ';
-                }
-            }
-            if (currentLine.trim() !== '') lines.push(currentLine.trim());
-            return lines;
+        let hookClickedSpots = {
+            'spot-row-labels': false,
+            'spot-sum': false,
+            'spot-format': false,
+            'spot-layout': false
         };
 
-        const commonTooltipConfig = {
-            plugins: {
-                tooltip: {
-                    callbacks: {
-                        title: function(tooltipItems) {
-                            const item = tooltipItems[0];
-                            let label = item.chart.data.labels[item.dataIndex];
-                            if (Array.isArray(label)) {
-                                return label.join(' ');
-                            } else {
-                                return label;
-                            }
+        let simStep = 1;
+        let selectedChallengeOpts = [false, false, false, false, false];
+
+        function updateHeader() {
+            const progressVal = document.getElementById('progress-bar');
+            const progressTxt = document.getElementById('progress-text');
+            const scoreCounter = document.getElementById('score-counter');
+            
+            const pct = (currentScreen / 8) * 100;
+            if (progressVal) progressVal.style.width = `${pct}%`;
+            if (progressTxt) progressTxt.innerText = `${currentScreen}/8`;
+            if (scoreCounter) scoreCounter.innerHTML = `<i class="fa-solid fa-star text-gold-500"></i> ${score}/15`;
+            
+            if (score >= 15 && !badgeUnlocked) {
+                badgeUnlocked = true;
+                const badgeIcon = document.getElementById('badge-icon');
+                const badgeName = document.getElementById('badge-name');
+                if (badgeIcon) {
+                    badgeIcon.classList.remove('bg-slate-800', 'text-slate-500', 'border-slate-700');
+                    badgeIcon.classList.add('bg-gold-500/10', 'text-gold-400', 'border-gold-500/40');
+                }
+                if (badgeName) {
+                    badgeName.innerText = "Pivot Customizer";
+                    badgeName.classList.remove('text-slate-400');
+                    badgeName.classList.add('text-gold-400', 'font-black');
+                }
+            }
+        }
+
+        function showScreen(num) {
+            for (let i = 1; i <= 8; i++) {
+                const s = document.getElementById(`screen-${i}`);
+                if (s) s.classList.add('hidden');
+            }
+            const activeScreen = document.getElementById(`screen-${num}`);
+            if (activeScreen) activeScreen.classList.remove('hidden');
+            currentScreen = num;
+            updateHeader();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextScreen() {
+            if (currentScreen < 8) {
+                showScreen(currentScreen + 1);
+            }
+        }
+
+        function prevScreen() {
+            if (currentScreen > 1) {
+                showScreen(currentScreen - 1);
+            }
+        }
+
+        function revealHookSpot(id, title, desc) {
+            hookClickedSpots[id] = true;
+            
+            const tipBox = document.getElementById('hook-tip-box');
+            if (tipBox) {
+                tipBox.className = "bg-slate-950/80 border border-slate-800 p-5 rounded-xl min-h-[180px] flex flex-col justify-center text-left slide-enter";
+                tipBox.innerHTML = `
+                    <div class="flex items-center gap-2 text-red-400 font-bold text-sm mb-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Point: ${title}
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-3">${desc}</p>
+                    <div class="h-1 bg-slate-800 w-full rounded-full overflow-hidden">
+                        <div class="bg-red-400 h-full" style="width: 100%"></div>
+                    </div>
+                `;
+            }
+
+            let allChecked = Object.values(hookClickedSpots).every(v => v);
+            if (allChecked) {
+                const btn = document.getElementById('btn-next-1');
+                if (btn) {
+                    btn.removeAttribute('disabled');
+                    btn.className = "bg-sky-600 hover:bg-sky-500 text-white px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer shadow-lg transition-all";
+                    btn.onclick = function() {
+                        if (score === 0) {
+                            score += 2;
                         }
+                        nextScreen();
+                    };
+                }
+            }
+        }
+
+        function calculateValues(event, method) {
+            let e = event;
+            let m = method;
+            if (typeof event === 'string') {
+                m = event;
+                e = window.event;
+            }
+
+            const btns = document.querySelectorAll('.calc-btn');
+            btns.forEach(b => {
+                b.className = "calc-btn bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-300 text-left p-3.5 rounded-xl flex items-center justify-between transition-all";
+            });
+
+            if (e && e.currentTarget) {
+                e.currentTarget.className = "calc-btn active bg-emerald-600 hover:bg-emerald-500 border border-emerald-500/30 text-white text-left p-3.5 rounded-xl flex items-center justify-between transition-all";
+            } else if (e && e.target) {
+                const targetBtn = e.target.closest('.calc-btn');
+                if (targetBtn) {
+                    targetBtn.className = "calc-btn active bg-emerald-600 hover:bg-emerald-500 border border-emerald-500/30 text-white text-left p-3.5 rounded-xl flex items-center justify-between transition-all";
+                }
+            }
+
+            const calcTitle = document.getElementById('current-calc-title');
+            if (calcTitle) calcTitle.innerText = m;
+
+            const header = document.getElementById('calc-column-header');
+            const gt = document.getElementById('calc-grand-total');
+            const tbody = document.getElementById('calc-table-body');
+
+            if (tbody) {
+                if (m === 'SUM') {
+                    if (header) header.innerText = "Sum of Revenue";
+                    if (gt) gt.innerText = "1000";
+                    tbody.innerHTML = `
+                        <tr><td class="p-2 border border-slate-850">North</td><td class="p-2 border border-slate-850 text-right font-bold text-white">300</td></tr>
+                        <tr><td class="p-2 border border-slate-850">South</td><td class="p-2 border border-slate-850 text-right font-bold text-white">700</td></tr>
+                        <tr class="bg-slate-950/50 font-bold text-slate-100"><td class="p-2 border border-slate-850">Grand Total</td><td class="p-2 border border-slate-850 text-right text-emerald-400">1000</td></tr>
+                    `;
+                } else if (m === 'COUNT') {
+                    if (header) header.innerText = "Count of Revenue";
+                    if (gt) gt.innerText = "4";
+                    tbody.innerHTML = `
+                        <tr><td class="p-2 border border-slate-850">North</td><td class="p-2 border border-slate-850 text-right font-bold text-white">2</td></tr>
+                        <tr><td class="p-2 border border-slate-850">South</td><td class="p-2 border border-slate-850 text-right font-bold text-white">2</td></tr>
+                        <tr class="bg-slate-950/50 font-bold text-slate-100"><td class="p-2 border border-slate-850">Grand Total</td><td class="p-2 border border-slate-850 text-right text-emerald-400">4</td></tr>
+                    `;
+                } else if (m === 'AVERAGE') {
+                    if (header) header.innerText = "Average of Revenue";
+                    if (gt) gt.innerText = "250";
+                    tbody.innerHTML = `
+                        <tr><td class="p-2 border border-slate-850">North</td><td class="p-2 border border-slate-850 text-right font-bold text-white">150</td></tr>
+                        <tr><td class="p-2 border border-slate-850">South</td><td class="p-2 border border-slate-850 text-right font-bold text-white">350</td></tr>
+                        <tr class="bg-slate-950/50 font-bold text-slate-100"><td class="p-2 border border-slate-850">Grand Total</td><td class="p-2 border border-slate-850 text-right text-emerald-400">250</td></tr>
+                    `;
+                } else if (m === 'MAX') {
+                    if (header) header.innerText = "Max of Revenue";
+                    if (gt) gt.innerText = "400";
+                    tbody.innerHTML = `
+                        <tr><td class="p-2 border border-slate-850">North</td><td class="p-2 border border-slate-850 text-right font-bold text-white">200</td></tr>
+                        <tr><td class="p-2 border border-slate-850">South</td><td class="p-2 border border-slate-850 text-right font-bold text-white">400</td></tr>
+                        <tr class="bg-slate-950/50 font-bold text-slate-100"><td class="p-2 border border-slate-850">Grand Total</td><td class="p-2 border border-slate-850 text-right text-emerald-400">400</td></tr>
+                    `;
+                } else if (m === 'MIN') {
+                    if (header) header.innerText = "Min of Revenue";
+                    if (gt) gt.innerText = "100";
+                    tbody.innerHTML = `
+                        <tr><td class="p-2 border border-slate-850">North</td><td class="p-2 border border-slate-850 text-right font-bold text-white">100</td></tr>
+                        <tr><td class="p-2 border border-slate-850">South</td><td class="p-2 border border-slate-850 text-right font-bold text-white">300</td></tr>
+                        <tr class="bg-slate-950/50 font-bold text-slate-100"><td class="p-2 border border-slate-850">Grand Total</td><td class="p-2 border border-slate-850 text-right text-emerald-400">100</td></tr>
+                    `;
+                }
+            }
+        }
+
+        function checkSec2Quiz(event, ans) {
+            let e = event;
+            let a = ans;
+            if (typeof event === 'string') {
+                a = event;
+                e = window.event;
+            }
+
+            const btns = document.querySelectorAll('.sec2-quiz-btn');
+            btns.forEach(b => {
+                b.className = "sec2-quiz-btn flex items-center justify-between p-3 rounded-lg border border-slate-800 bg-slate-900/30 text-xs font-semibold text-slate-400 text-left cursor-not-allowed";
+                b.setAttribute('disabled', 'true');
+            });
+
+            let targetBtn = null;
+            if (e && e.currentTarget) {
+                targetBtn = e.currentTarget;
+            } else if (e && e.target) {
+                targetBtn = e.target.closest('.sec2-quiz-btn');
+            }
+
+            const fb = document.getElementById('sec2-quiz-feedback');
+            if (fb) fb.classList.remove('hidden');
+
+            if (a === 'B') {
+                if (targetBtn) {
+                    targetBtn.className = "sec2-quiz-btn flex items-center justify-between p-3 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-xs font-semibold text-emerald-300 text-left transition-all";
+                    const icon = targetBtn.querySelector('i');
+                    if (icon) icon.className = "fa-solid fa-circle-check text-emerald-400";
+                }
+                if (fb) {
+                    fb.className = "text-xs p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 transition-all duration-300";
+                    fb.innerHTML = `<strong>Chính xác!</strong> Câu hỏi "Có bao nhiêu giao dịch" là yêu cầu đếm số dòng dữ liệu bán hàng. Sử dụng COUNT là sự lựa chọn duy nhất đúng.`;
+                }
+                
+                if (score === 2) {
+                    score += 2;
+                }
+            } else {
+                if (targetBtn) {
+                    targetBtn.className = "sec2-quiz-btn flex items-center justify-between p-3 rounded-lg border border-red-500/40 bg-red-500/10 text-xs font-semibold text-red-300 text-left transition-all";
+                    const icon = targetBtn.querySelector('i');
+                    if (icon) icon.className = "fa-solid fa-circle-xmark text-red-400";
+                }
+                if (fb) {
+                    fb.className = "text-xs p-3.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-300 transition-all duration-300";
+                    fb.innerHTML = `<strong>Không chính xác.</strong> CEO đang hỏi về số lượng giao dịch phát sinh chứ không hỏi về doanh thu. Do đó, bạn cần đếm (COUNT) chứ không cộng dồn (SUM).`;
+                }
+            }
+
+            const nextBtn = document.getElementById('btn-next-2');
+            if (nextBtn) {
+                nextBtn.removeAttribute('disabled');
+                nextBtn.className = "bg-sky-600 hover:bg-sky-500 text-white px-6 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer shadow-lg transition-all";
+                nextBtn.onclick = nextScreen;
+            }
+            updateHeader();
+        }
+
+        function updateFieldNameLive(val) {
+            const trimmed = val.trim();
+            const header = document.getElementById('excel-sum-header');
+            const nextBtn = document.getElementById('btn-next-3');
+            const feedback = document.getElementById('rename-feedback-box');
+
+            if (trimmed !== '') {
+                if (header) header.innerText = trimmed;
+                if (nextBtn) {
+                    nextBtn.removeAttribute('disabled');
+                    nextBtn.className = "bg-sky-600 hover:bg-sky-500 text-white px-6 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer shadow-lg transition-all";
+                    nextBtn.onclick = function() {
+                        if (score === 4) {
+                            score += 2;
+                        }
+                        nextScreen();
+                    };
+                }
+                if (feedback) feedback.classList.remove('hidden');
+            } else {
+                if (header) header.innerText = "Sum of Revenue";
+                if (nextBtn) {
+                    nextBtn.setAttribute('disabled', 'true');
+                    nextBtn.className = "bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all";
+                }
+                if (feedback) feedback.classList.add('hidden');
+            }
+        }
+
+        function clearFieldInput() {
+            const input = document.getElementById('custom-field-name');
+            if (input) input.value = '';
+            updateFieldNameLive('');
+        }
+
+        function selectSuggestedName(name) {
+            const input = document.getElementById('custom-field-name');
+            if (input) input.value = name;
+            updateFieldNameLive(name);
+        }
+
+        function changeLayout(type) {
+            const btns = document.querySelectorAll('.layout-btn');
+            btns.forEach(b => {
+                b.className = "layout-btn border border-slate-800 bg-slate-850 text-slate-300 p-3 rounded-xl text-left text-xs font-bold flex items-center justify-between transition-all";
+                const icon = b.querySelector('i:last-child');
+                if (icon) icon.className = "fa-regular fa-circle";
+            });
+
+            const activeBtn = document.getElementById(`layout-btn-${type}`);
+            if (activeBtn) {
+                activeBtn.className = "layout-btn border border-indigo-500 bg-indigo-600/20 text-indigo-300 p-3 rounded-xl text-left text-xs font-bold flex items-center justify-between transition-all";
+                const icon = activeBtn.querySelector('i:last-child');
+                if (icon) icon.className = "fa-solid fa-circle-check";
+            }
+
+            const desc = document.getElementById('layout-description');
+            const table = document.getElementById('layout-table');
+
+            if (desc && table) {
+                if (type === 'compact') {
+                    desc.innerText = "Thu gọn tối đa bề rộng bảng báo cáo bằng cách xếp lồng các nhóm dữ liệu phân cấp (Region và Product) trong cùng 1 cột đầu tiên.";
+                    table.innerHTML = `
+                        <thead>
+                            <tr class="bg-slate-900/50">
+                                <th class="p-2.5 border border-slate-800 text-slate-400 font-semibold">Row Labels</th>
+                                <th class="p-2.5 border border-slate-800 text-slate-400 font-semibold text-right">Doanh thu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-slate-900/30 font-bold"><td class="p-2.5 border border-slate-800">North</td><td class="p-2.5 border border-slate-800 text-right">2,750,000</td></tr>
+                            <tr><td class="p-2.5 border border-slate-800 pl-6 text-slate-400">Laptop</td><td class="p-2.5 border border-slate-800 text-right font-mono">1,250,000</td></tr>
+                            <tr><td class="p-2.5 border border-slate-800 pl-6 text-slate-400">Phone</td><td class="p-2.5 border border-slate-800 text-right font-mono">1,500,000</td></tr>
+                            <tr class="bg-slate-900/30 font-bold"><td class="p-2.5 border border-slate-800">South</td><td class="p-2.5 border border-slate-800 text-right">980,000</td></tr>
+                            <tr><td class="p-2.5 border border-slate-800 pl-6 text-slate-400">Phone</td><td class="p-2.5 border border-slate-800 text-right font-mono">980,000</td></tr>
+                            <tr class="bg-slate-900/40 font-bold text-white"><td class="p-2.5 border border-slate-800">Grand Total</td><td class="p-2.5 border border-slate-800 text-right font-mono">3,730,000</td></tr>
+                        </tbody>
+                    `;
+                } else if (type === 'outline') {
+                    desc.innerText = "Tách mỗi trường dữ liệu ra các cột riêng biệt (Region ở cột A, Product ở cột B), dòng tổng số vẫn giữ ở vị trí phía trên đầu nhóm.";
+                    table.innerHTML = `
+                        <thead>
+                            <tr class="bg-slate-900/50">
+                                <th class="p-2.5 border border-slate-800 text-slate-400 font-semibold">Region</th>
+                                <th class="p-2.5 border border-slate-800 text-slate-400 font-semibold">Product</th>
+                                <th class="p-2.5 border border-slate-800 text-slate-400 font-semibold text-right">Doanh thu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-slate-900/30 font-bold"><td class="p-2.5 border border-slate-800">North</td><td class="p-2.5 border border-slate-800"></td><td class="p-2.5 border border-slate-800 text-right">2,750,000</td></tr>
+                            <tr><td class="p-2.5 border border-slate-800 text-slate-400"></td><td class="p-2.5 border border-slate-800 text-slate-300">Laptop</td><td class="p-2.5 border border-slate-800 text-right font-mono">1,250,000</td></tr>
+                            <tr><td class="p-2.5 border border-slate-800 text-slate-400"></td><td class="p-2.5 border border-slate-800 text-slate-300">Phone</td><td class="p-2.5 border border-slate-800 text-right font-mono">1,500,000</td></tr>
+                            <tr class="bg-slate-900/30 font-bold"><td class="p-2.5 border border-slate-800">South</td><td class="p-2.5 border border-slate-800"></td><td class="p-2.5 border border-slate-800 text-right">980,000</td></tr>
+                            <tr><td class="p-2.5 border border-slate-800 text-slate-400"></td><td class="p-2.5 border border-slate-800 text-slate-300">Phone</td><td class="p-2.5 border border-slate-800 text-right font-mono">980,000</td></tr>
+                            <tr class="bg-slate-900/40 font-bold text-white"><td class="p-2.5 border border-slate-800">Grand Total</td><td class="p-2.5 border border-slate-800"></td><td class="p-2.5 border border-slate-800 text-right font-mono">3,730,000</td></tr>
+                        </tbody>
+                    `;
+                } else if (type === 'tabular') {
+                    desc.innerText = "Cung cấp bố cục bảng chuẩn phẳng cổ điển. Các cấp được phân tách rõ thành từng hàng và cột, dòng tổng số nhóm (Subtotal) được đẩy xuống phía dưới.";
+                    table.innerHTML = `
+                        <thead>
+                            <tr class="bg-slate-900/50">
+                                <th class="p-2.5 border border-slate-800 text-slate-400 font-semibold">Region</th>
+                                <th class="p-2.5 border border-slate-800 text-slate-400 font-semibold">Product</th>
+                                <th class="p-2.5 border border-slate-800 text-slate-400 font-semibold text-right">Doanh thu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="p-2.5 border border-slate-800">North</td><td class="p-2.5 border border-slate-800 text-slate-300">Laptop</td><td class="p-2.5 border border-slate-800 text-right font-mono">1,250,000</td></tr>
+                            <tr><td class="p-2.5 border border-slate-800">North</td><td class="p-2.5 border border-slate-800 text-slate-300">Phone</td><td class="p-2.5 border border-slate-800 text-right font-mono">1,500,000</td></tr>
+                            <tr class="bg-slate-900/10 font-semibold"><td class="p-2.5 border border-slate-800">North Total</td><td class="p-2.5 border border-slate-800"></td><td class="p-2.5 border border-slate-800 text-right font-mono">2,750,000</td></tr>
+                            <tr><td class="p-2.5 border border-slate-800">South</td><td class="p-2.5 border border-slate-800 text-slate-300">Phone</td><td class="p-2.5 border border-slate-800 text-right font-mono">980,000</td></tr>
+                            <tr class="bg-slate-900/10 font-semibold"><td class="p-2.5 border border-slate-800">South Total</td><td class="p-2.5 border border-slate-800"></td><td class="p-2.5 border border-slate-800 text-right font-mono">980,000</td></tr>
+                            <tr class="bg-slate-900/40 font-bold text-white"><td class="p-2.5 border border-slate-800">Grand Total</td><td class="p-2.5 border border-slate-800"></td><td class="p-2.5 border border-slate-800 text-right font-mono">3,730,000</td></tr>
+                        </tbody>
+                    `;
+                }
+            }
+        }
+
+        function answerLayoutQuiz(ans) {
+            const btnA = document.getElementById('layout-quiz-a');
+            const btnB = document.getElementById('layout-quiz-b');
+            const btnC = document.getElementById('layout-quiz-c');
+            
+            if (btnA) {
+                btnA.className = "flex-1 bg-slate-950 border border-slate-900 p-2.5 rounded-lg text-center text-xs font-semibold text-slate-500 cursor-not-allowed";
+                btnA.setAttribute('disabled', 'true');
+            }
+            if (btnB) {
+                btnB.className = "flex-1 bg-slate-950 border border-slate-900 p-2.5 rounded-lg text-center text-xs font-semibold text-slate-500 cursor-not-allowed";
+                btnB.setAttribute('disabled', 'true');
+            }
+            if (btnC) {
+                btnC.className = "flex-1 bg-slate-950 border border-slate-900 p-2.5 rounded-lg text-center text-xs font-semibold text-slate-500 cursor-not-allowed";
+                btnC.setAttribute('disabled', 'true');
+            }
+
+            const fb = document.getElementById('layout-quiz-feedback');
+            if (fb) fb.classList.remove('hidden');
+
+            if (ans === 'C') {
+                const activeBtn = document.getElementById('layout-quiz-c');
+                if (activeBtn) activeBtn.className = "flex-1 bg-emerald-500/10 border border-emerald-500/30 p-2.5 rounded-lg text-center text-xs font-bold text-emerald-300 transition-all";
+                
+                if (fb) {
+                    fb.className = "text-xs p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 transition-all duration-300";
+                    fb.innerHTML = `<strong>Chính xác!</strong> Tabular Form có cấu trúc phân ô dạng bảng lưới, tương thích hoàn hảo nếu bạn muốn sao chép vùng báo cáo này sang phân vùng dữ liệu khác để xử lý thủ công.`;
+                }
+                
+                if (score === 6) {
+                    score += 2;
+                }
+            } else {
+                const activeBtn = document.getElementById(`layout-quiz-${ans.toLowerCase()}`);
+                if (activeBtn) activeBtn.className = "flex-1 bg-red-500/10 border border-red-500/30 p-2.5 rounded-lg text-center text-xs font-bold text-red-300 transition-all";
+                
+                if (fb) {
+                    fb.className = "text-xs p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-350 transition-all duration-300";
+                    fb.innerHTML = `<strong>Chưa chính xác.</strong> Đáp án đúng là <strong>Tabular Form</strong>. Compact và Outline không giữ cấu trúc lưới hoàn thiện dạng phẳng như Tabular.`;
+                }
+            }
+
+            const nextBtn = document.getElementById('btn-next-4');
+            if (nextBtn) {
+                nextBtn.removeAttribute('disabled');
+                nextBtn.className = "bg-sky-600 hover:bg-sky-500 text-white px-6 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer shadow-lg transition-all";
+                nextBtn.onclick = nextScreen;
+            }
+            updateHeader();
+        }
+
+        let showSubtotals = true;
+        let showGrandTotals = true;
+
+        function toggleSubtotals() {
+            showSubtotals = !showSubtotals;
+            const btn = document.getElementById('btn-toggle-subtotals');
+            const row = document.getElementById('preview-row-subtotal');
+
+            if (showSubtotals) {
+                if (btn) {
+                    btn.className = "bg-emerald-600 border border-emerald-500/30 text-white font-bold text-[10px] px-3 py-1 rounded-md uppercase tracking-wider transition-all";
+                    btn.innerText = "BẬT";
+                }
+                if (row) {
+                    row.className = "bg-pink-950/25 text-pink-300 font-bold transition-all";
+                    row.style.opacity = "1";
+                }
+            } else {
+                if (btn) {
+                    btn.className = "bg-slate-800 border border-slate-700 text-slate-400 font-bold text-[10px] px-3 py-1 rounded-md uppercase tracking-wider transition-all";
+                    btn.innerText = "TẠT";
+                }
+                if (row) {
+                    row.className = "transition-all";
+                    row.style.opacity = "0.1";
+                }
+            }
+        }
+
+        function toggleGrandTotals() {
+            showGrandTotals = !showGrandTotals;
+            const btn = document.getElementById('btn-toggle-grandtotals');
+            const row = document.getElementById('preview-row-grandtotal');
+
+            if (showGrandTotals) {
+                if (btn) {
+                    btn.className = "bg-emerald-600 border border-emerald-500/30 text-white font-bold text-[10px] px-3 py-1 rounded-md uppercase tracking-wider transition-all";
+                    btn.innerText = "BẬT";
+                }
+                if (row) {
+                    row.className = "bg-indigo-950/25 text-indigo-300 font-bold transition-all";
+                    row.style.opacity = "1";
+                }
+            } else {
+                if (btn) {
+                    btn.className = "bg-slate-800 border border-slate-700 text-slate-400 font-bold text-[10px] px-3 py-1 rounded-md uppercase tracking-wider transition-all";
+                    btn.innerText = "TẠT";
+                }
+                if (row) {
+                    row.className = "transition-all";
+                    row.style.opacity = "0.1";
+                }
+            }
+        }
+
+        function openSimStep() {
+            if (simStep === 1) {
+                const m = document.getElementById('sim-calc-modal');
+                if (m) m.classList.remove('hidden');
+            } else if (simStep === 2) {
+                const m = document.getElementById('sim-rename-modal');
+                if (m) m.classList.remove('hidden');
+            } else if (simStep === 3) {
+                const m = document.getElementById('sim-design-modal');
+                if (m) m.classList.remove('hidden');
+            }
+        }
+
+        function closeSimModal() {
+            const m1 = document.getElementById('sim-calc-modal');
+            const m2 = document.getElementById('sim-rename-modal');
+            const m3 = document.getElementById('sim-design-modal');
+            if (m1) m1.classList.add('hidden');
+            if (m2) m2.classList.add('hidden');
+            if (m3) m3.classList.add('hidden');
+        }
+
+        function selectSimAverage() {
+            closeSimModal();
+            simStep = 2;
+            
+            const stepInd = document.getElementById('sim-step-indicator');
+            const simInst = document.getElementById('sim-instruction');
+            const header = document.getElementById('sim-table-header');
+            const valNorth = document.getElementById('sim-val-north');
+            const valSouth = document.getElementById('sim-val-south');
+            const valGrand = document.getElementById('sim-val-grand');
+
+            if (stepInd) stepInd.innerText = "Bước 2/3";
+            if (simInst) simInst.innerHTML = `Đúp chuột (Double click) vào tiêu đề cột <strong class="text-yellow-400 underline">"Average of Revenue"</strong> để mở hộp thoại đổi tên và điền <strong class="text-yellow-400">"Doanh thu"</strong>.`;
+            
+            if (header) {
+                header.innerText = "Average of Revenue";
+                header.className = "p-3 border border-slate-800 font-bold text-right cursor-pointer bg-yellow-500/10 text-yellow-300 hover:bg-yellow-500/20 transition-all relative";
+                header.innerHTML += `<div id="sim-spot-2" class="absolute -top-1 -right-1 h-3 w-3 bg-yellow-500 rounded-full hotspot-pulse"></div>`;
+                header.onclick = openSimStep;
+            }
+
+            if (valNorth) valNorth.innerText = "625,000";
+            if (valSouth) valSouth.innerText = "490,000";
+            if (valGrand) valGrand.innerText = "557,500";
+        }
+
+        function applySimName(name) {
+            closeSimModal();
+            simStep = 3;
+            
+            const stepInd = document.getElementById('sim-step-indicator');
+            const simInst = document.getElementById('sim-instruction');
+            const header = document.getElementById('sim-table-header');
+
+            if (stepInd) stepInd.innerText = "Bước 3/3";
+            if (simInst) simInst.innerHTML = `Nhấp chuột vào tiêu đề chính <strong class="text-indigo-400 underline">"Doanh thu"</strong> để truy cập Menu thiết kế (Design Ribbon), sau đó chọn <strong class="text-indigo-400">Tắt Grand Totals (Off for Rows and Columns)</strong>.`;
+
+            if (header) {
+                header.innerText = "Doanh thu";
+                header.className = "p-3 border border-slate-800 font-bold text-right cursor-pointer bg-indigo-500/10 text-indigo-300 hover:bg-indigo-500/20 transition-all relative";
+                header.innerHTML += `<div id="sim-spot-3" class="absolute -top-1 -right-1 h-3 w-3 bg-indigo-500 rounded-full hotspot-pulse"></div>`;
+                header.onclick = openSimStep;
+            }
+        }
+
+        function applySimGrandTotals(opt) {
+            closeSimModal();
+            simStep = "done";
+            
+            const stepInd = document.getElementById('sim-step-indicator');
+            const simInst = document.getElementById('sim-instruction');
+            const simRow = document.getElementById('sim-row-grandtotal');
+            const header = document.getElementById('sim-table-header');
+            const nextBtn = document.getElementById('btn-next-6');
+
+            if (stepInd) {
+                stepInd.innerText = "Hoàn thành";
+                stepInd.className = "text-xs font-black text-emerald-400";
+            }
+            
+            if (simInst) {
+                simInst.innerHTML = `
+                    <span class="text-emerald-400 font-bold block mb-1"><i class="fa-solid fa-circle-check"></i> Chúc mừng! Bạn đã tùy biến báo cáo thành công.</span>
+                    Báo cáo của bạn giờ đây cực kỳ rõ ràng, gọn gàng và đáp ứng đúng mong muốn của ban giám đốc PHS.
+                `;
+            }
+
+            if (simRow) simRow.classList.add('hidden');
+            
+            if (header) {
+                header.className = "p-3 border border-slate-800 font-bold text-right text-slate-300";
+                header.onclick = null;
+            }
+
+            if (nextBtn) {
+                nextBtn.removeAttribute('disabled');
+                nextBtn.className = "bg-sky-600 hover:bg-sky-500 text-white px-6 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer shadow-lg transition-all";
+                nextBtn.onclick = function() {
+                    if (score === 8) {
+                        score += 4;
                     }
-                },
-                legend: { labels: { color: '#cbd5e1' } }
-            },
-            scales: {
-                x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(51, 65, 85, 0.3)' } },
-                y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(51, 65, 85, 0.3)' } }
-            },
-            maintainAspectRatio: false,
-            responsive: true
-        };
+                    nextScreen();
+                };
+            }
+            updateHeader();
+        }
 
-        const hideGridScaleConfig = {
-            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-            y: { ticks: { color: '#94a3b8' }, grid: { display: false } }
-        };
+        const simTableHeader = document.getElementById('sim-table-header');
+        if (simTableHeader) simTableHeader.onclick = openSimStep;
 
-        Chart.defaults.color = '#cbd5e1';
-        Chart.defaults.font.family = "'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-
-        const ctxBadPie = document.getElementById('badPieChart').getContext('2d');
-        const labelsBadPie = ['Chi phí Marketing khu vực Miền Bắc', 'Chi phí Marketing khu vực Miền Nam', 'Chi phí Vận hành Logistics nội địa', 'Bảo trì hệ thống server phân tán', 'Phụ cấp nhân viên khối Back Office', 'Lương cố định khối Sales & Marketing', 'Đầu tư công nghệ AI Analytics mới', 'Chi phí mặt bằng văn phòng hạng A', 'Tổ chức sự kiện ra mắt quý 1', 'Thuế doanh nghiệp dự kiến đóng', 'Quỹ dự phòng rủi ro tài chính', 'Đào tạo nhân sự cấp trung', 'Mua sắm thiết bị phần cứng mới', 'Chi phí công tác nước ngoài', 'Bảo hiểm y tế bổ sung nhân viên', 'Chi phí điện nước và internet', 'Quảng cáo trên mảng Social Media', 'PR truyền thống trên báo chí', 'Tài trợ các hoạt động cộng đồng', 'Khấu hao tài sản cố định công ty'];
-        const wrappedLabelsBadPie = labelsBadPie.map(l => wrapLabel(l, 16));
-        
-        new Chart(ctxBadPie, {
-            type: 'pie',
-            data: {
-                labels: wrappedLabelsBadPie,
-                datasets: [{
-                    data: [5, 4.8, 4.5, 4, 3.8, 3.5, 3.2, 3, 2.8, 2.5, 2.2, 2, 1.8, 1.5, 1.2, 1, 0.8, 0.5, 0.3, 0.2],
-                    backgroundColor: ['#2dd4bf', '#fb923c', '#c084fc', '#f472b6', '#60a5fa', '#4ade80', '#facc15', '#f87171', '#38bdf8', '#a78bfa', '#fbbf24', '#34d399', '#818cf8', '#f43f5e', '#22d3ee', '#a3e635', '#c084fc', '#fb923c', '#2dd4bf', '#94a3b8'],
-                    borderWidth: 1,
-                    borderColor: '#0f172a'
-                }]
-            },
-            options: {
-                maintainAspectRatio: false,
-                responsive: true,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: commonTooltipConfig.plugins.tooltip
+        function toggleChallengeOption(idx) {
+            selectedChallengeOpts[idx] = !selectedChallengeOpts[idx];
+            const card = document.getElementById(`challenge-opt-${idx}`);
+            
+            if (card) {
+                const icon = card.querySelector('i');
+                if (selectedChallengeOpts[idx]) {
+                    card.className = "challenge-opt flex items-start gap-3 p-4 bg-yellow-500/10 border border-yellow-500/30 rounded-xl cursor-pointer transition-all";
+                    if (icon) icon.className = "fa-solid fa-square-check text-yellow-400 text-lg";
+                } else {
+                    card.className = "challenge-opt flex items-start gap-3 p-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl cursor-pointer transition-all";
+                    if (icon) icon.className = "fa-regular fa-square text-lg text-slate-600";
                 }
             }
-        });
+        }
 
-        const ctxHoriz = document.getElementById('horizBarChart').getContext('2d');
-        const labelsHoriz = ['Gói Giải pháp Công nghệ Thông tin', 'Dịch vụ Tư vấn Tài chính Doanh nghiệp', 'Phần mềm Quản trị Nhân sự HRM', 'Hệ thống Lưu trữ Dữ liệu Đám mây', 'Chiến dịch Tiếp thị Kỹ thuật số Toàn diện'];
-        new Chart(ctxHoriz, {
-            type: 'bar',
-            data: {
-                labels: labelsHoriz.map(l => wrapLabel(l, 16)),
-                datasets: [{
-                    label: 'Doanh thu dự kiến (Tỷ VNĐ)',
-                    data: [120, 95, 78, 65, 45],
-                    backgroundColor: '#60a5fa',
-                    borderRadius: 4
-                }]
-            },
-            options: {
-                ...commonTooltipConfig,
-                indexAxis: 'y'
-            }
-        });
+        function submitChallenge() {
+            const fb = document.getElementById('challenge-feedback');
+            if (fb) fb.classList.remove('hidden');
 
-        const ctxHistogram = document.getElementById('barHistogramChart').getContext('2d');
-        const labelsHistogram = ['[0 - 100M]', '(100M - 500M]', '(500M - 1B]', '(1B - 5B]', '(5B - 10B]'];
-        new Chart(ctxHistogram, {
-            type: 'bar',
-            data: {
-                labels: labelsHistogram.map(l => wrapLabel(l, 16)),
-                datasets: [{
-                    label: 'Số lượng Tài khoản',
-                    data: [1500, 3200, 1100, 600, 150],
-                    backgroundColor: '#fb923c',
-                    barPercentage: 1.0,
-                    categoryPercentage: 1.0,
-                    borderWidth: 1,
-                    borderColor: '#0f172a'
-                }]
-            },
-            options: {
-                ...commonTooltipConfig,
-                scales: {
-                    x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-                    y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(51, 65, 85, 0.3)' } }
+            const isCorrect = 
+                selectedChallengeOpts[0] === true && 
+                selectedChallengeOpts[1] === true && 
+                selectedChallengeOpts[2] === true && 
+                selectedChallengeOpts[3] === false && 
+                selectedChallengeOpts[4] === true;
+
+            const opts = document.querySelectorAll('.challenge-opt');
+            opts.forEach(o => {
+                o.className = "challenge-opt flex items-start gap-3 p-4 bg-slate-950 border border-slate-900 rounded-xl cursor-not-allowed text-slate-500";
+                o.onclick = null;
+            });
+
+            if (isCorrect) {
+                if (fb) {
+                    fb.className = "text-xs p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 transition-all duration-300";
+                    fb.innerHTML = `<strong>Chính xác tuyệt đối!</strong> Các bước đổi tên trường, định dạng số, chọn layout và ẩn/hiện Grand Total là những thao tác chuẩn chỉnh cần có để tạo ra một bản báo cáo hoàn hảo gửi lên Ban Giám Đốc PHS.`;
+                }
+                
+                if (score === 12) {
+                    score += 3;
+                }
+            } else {
+                if (fb) {
+                    fb.className = "text-xs p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 transition-all duration-300";
+                    fb.innerHTML = `<strong>Có chút nhầm lẫn!</strong> Bạn nên chọn các phương án: Đổi tên trường, định dạng số, chọn layout phù hợp, và điều chỉnh hiển thị Grand Total. Lựa chọn "Tắt máy tính" chỉ là tùy chọn gây nhiễu hài hước.`;
                 }
             }
-        });
 
-        const ctxStacked100 = document.getElementById('stacked100ColumnChart').getContext('2d');
-        const labelsStacked100 = ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6'];
-        new Chart(ctxStacked100, {
-            type: 'bar',
-            data: {
-                labels: labelsStacked100,
-                datasets: [
-                    { label: 'Miền Bắc', data: [40, 65, 30, 62, 54, 71], backgroundColor: '#60a5fa' },
-                    { label: 'Miền Nam', data: [35, 18, 43, 6, 12, 7], backgroundColor: '#f472b6' },
-                    { label: 'Miền Trung', data: [25, 17, 27, 32, 34, 22], backgroundColor: '#4ade80' }
-                ]
-            },
-            options: {
-                ...commonTooltipConfig,
-                scales: {
-                    x: { stacked: true, ticks: { color: '#94a3b8' }, grid: { display: false } },
-                    y: { stacked: true, min: 0, max: 100, ticks: { callback: (val) => val + '%', color: '#94a3b8' }, grid: { color: 'rgba(51, 65, 85, 0.3)' } }
+            const nextBtn = document.getElementById('btn-next-7');
+            if (nextBtn) {
+                nextBtn.removeAttribute('disabled');
+                nextBtn.className = "bg-sky-600 hover:bg-sky-500 text-white px-6 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer shadow-lg transition-all";
+                nextBtn.onclick = function() {
+                    const finalScoreEl = document.getElementById('final-score');
+                    if (finalScoreEl) finalScoreEl.innerText = `${score} Điểm`;
+                    nextScreen();
+                };
+            }
+            updateHeader();
+        }
+
+        function resetLesson() {
+            currentScreen = 1;
+            score = 0;
+            badgeUnlocked = false;
+
+            hookClickedSpots = {
+                'spot-row-labels': false,
+                'spot-sum': false,
+                'spot-format': false,
+                'spot-layout': false
+            };
+
+            simStep = 1;
+            selectedChallengeOpts = [false, false, false, false, false];
+
+            const btnNext1 = document.getElementById('btn-next-1');
+            const hookTipBox = document.getElementById('hook-tip-box');
+
+            if (btnNext1) {
+                btnNext1.setAttribute('disabled', 'true');
+                btnNext1.className = "bg-slate-800 text-slate-500 px-6 py-3 rounded-xl font-bold text-sm cursor-not-allowed flex items-center gap-2 transition-all duration-300";
+            }
+            if (hookTipBox) {
+                hookTipBox.className = "bg-slate-800/80 border border-slate-700/50 p-5 rounded-xl min-h-[180px] flex flex-col justify-center items-center text-center";
+                hookTipBox.innerHTML = `
+                    <i class="fa-solid fa-magnifying-glass text-3xl text-slate-500 mb-3"></i>
+                    <p class="text-sm text-slate-300">Click vào các nút cảnh báo màu đỏ <span class="text-red-400 font-bold"><i class="fa-solid fa-exclamation-circle"></i></span> trên bảng để phát hiện các lỗi thiết kế.</p>
+                `;
+            }
+
+            const q2Btns = document.querySelectorAll('.sec2-quiz-btn');
+            q2Btns.forEach(b => {
+                b.className = "sec2-quiz-btn flex items-center justify-between p-3 rounded-lg border border-slate-800 hover:bg-slate-900/50 text-xs font-semibold text-slate-300 text-left transition-all";
+                b.removeAttribute('disabled');
+                const icon = b.querySelector('i');
+                if (icon) icon.className = "fa-regular fa-circle text-slate-600";
+            });
+            
+            const sec2Feedback = document.getElementById('sec2-quiz-feedback');
+            const btnNext2 = document.getElementById('btn-next-2');
+            if (sec2Feedback) sec2Feedback.classList.add('hidden');
+            if (btnNext2) {
+                btnNext2.setAttribute('disabled', 'true');
+                btnNext2.className = "bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all";
+            }
+
+            const customFieldName = document.getElementById('custom-field-name');
+            const excelSumHeader = document.getElementById('excel-sum-header');
+            const renameFeedback = document.getElementById('rename-feedback-box');
+            const btnNext3 = document.getElementById('btn-next-3');
+
+            if (customFieldName) customFieldName.value = '';
+            if (excelSumHeader) excelSumHeader.innerText = "Sum of Revenue";
+            if (renameFeedback) renameFeedback.classList.add('hidden');
+            if (btnNext3) {
+                btnNext3.setAttribute('disabled', 'true');
+                btnNext3.className = "bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all";
+            }
+
+            changeLayout('compact');
+            const q4Btns = ['layout-quiz-a', 'layout-quiz-b', 'layout-quiz-c'];
+            q4Btns.forEach(b => {
+                const el = document.getElementById(b);
+                if (el) {
+                    el.className = "flex-1 bg-slate-900 hover:bg-slate-850 p-2.5 rounded-lg border border-slate-800 text-center text-xs font-bold text-slate-300 transition-all";
+                    el.removeAttribute('disabled');
                 }
-            }
-        });
+            });
 
-        const ctxPillar4Scatter = document.getElementById('pillar4ScatterChartjs').getContext('2d');
-        const pillar4ScatterData = [
-            {x: 10, y: 50}, {x: 15, y: 65}, {x: 20, y: 70}, {x: 25, y: 90}, {x: 35, y: 110}, {x: 40, y: 115}, {x: 50, y: 130}, {x: 60, y: 150}, {x: 65, y: 145}, {x: 75, y: 170}, {x: 80, y: 185}, {x: 90, y: 200}, {x: 22, y: 80}, {x: 45, y: 120}, {x: 55, y: 140}, {x: 70, y: 80}, {x: 85, y: 110}, {x: 95, y: 130}, {x: 12, y: 60}, {x: 28, y: 95}, {x: 38, y: 112}, {x: 48, y: 128}, {x: 58, y: 148}, {x: 68, y: 155}, {x: 78, y: 100}, {x: 88, y: 115}
-        ];
-        new Chart(ctxPillar4Scatter, {
-            type: 'scatter',
-            data: {
-                datasets: [{
-                    label: 'Giao dịch (Transactions)',
-                    data: pillar4ScatterData,
-                    backgroundColor: '#c084fc',
-                    borderColor: '#c084fc',
-                    pointRadius: 5,
-                    pointHoverRadius: 7
-                }]
-            },
-            options: {
-                ...commonTooltipConfig,
-                scales: {
-                    x: { 
-                        title: { display: true, text: 'Lượt tương tác (Clicks) - X', color: '#94a3b8', font: { size: 9 } },
-                        ticks: { color: '#94a3b8' }, 
-                        grid: { color: 'rgba(51, 65, 85, 0.3)' } 
-                    },
-                    y: { 
-                        title: { display: true, text: 'Doanh thu (Triệu VNĐ) - Y', color: '#94a3b8', font: { size: 9 } },
-                        ticks: { color: '#94a3b8' }, 
-                        grid: { color: 'rgba(51, 65, 85, 0.3)' } 
-                    }
-                }
+            const layoutFeedback = document.getElementById('layout-quiz-feedback');
+            const btnNext4 = document.getElementById('btn-next-4');
+            if (layoutFeedback) layoutFeedback.classList.add('hidden');
+            if (btnNext4) {
+                btnNext4.setAttribute('disabled', 'true');
+                btnNext4.className = "bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all";
             }
-        });
 
-        const ctxCombo = document.getElementById('comboChart').getContext('2d');
-        const comboLabels = ['D&F Products', 'F&V Fresh', 'Fish & Seafood', 'Meat Processed', 'SG General'];
-        new Chart(ctxCombo, {
-            type: 'bar',
-            data: {
-                labels: comboLabels.map(l => wrapLabel(l, 16)),
-                datasets: [
-                    {
-                        type: 'line',
-                        label: 'Tần suất (lần/tháng)',
-                        data: [45, 60, 30, 50, 25],
-                        borderColor: '#fb923c',
-                        backgroundColor: '#fb923c',
-                        borderWidth: 3,
-                        tension: 0.3,
-                        yAxisID: 'y1'
-                    },
-                    {
-                        type: 'bar',
-                        label: 'Doanh số (Triệu VNĐ)',
-                        data: [150, 80, 200, 120, 300],
-                        backgroundColor: '#2dd4bf',
-                        borderRadius: 4,
-                        yAxisID: 'y'
-                    }
-                ]
-            },
-            options: {
-                ...commonTooltipConfig,
-                scales: {
-                    x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-                    y: { type: 'linear', display: true, position: 'left', ticks: { color: '#2dd4bf' }, grid: { color: 'rgba(51, 65, 85, 0.2)' } },
-                    y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#fb923c' } }
-                }
-            }
-        });
+            showSubtotals = false; toggleSubtotals();
+            showGrandTotals = false; toggleGrandTotals();
 
-        const ctxSlope = document.getElementById('slopeChart').getContext('2d');
-        new Chart(ctxSlope, {
-            type: 'line',
-            data: {
-                labels: ['Tháng 2', 'Tháng 3'],
-                datasets: [
-                    { label: 'Đông Nam Bộ', data: [120, 250], borderColor: '#f472b6', backgroundColor: '#f472b6', borderWidth: 4, pointRadius: 6 },
-                    { label: 'Đồng bằng SCL', data: [90, 110], borderColor: '#64748b', backgroundColor: '#64748b', borderWidth: 2, pointRadius: 4, borderDash: [5, 5] },
-                    { label: 'Miền Trung', data: [150, 140], borderColor: '#475569', backgroundColor: '#475569', borderWidth: 2, pointRadius: 4, borderDash: [5, 5] }
-                ]
-            },
-            options: {
-                ...commonTooltipConfig,
-                scales: hideGridScaleConfig,
-                plugins: {
-                    ...commonTooltipConfig.plugins,
-                    legend: { position: 'bottom', labels: { color: '#cbd5e1' } }
-                },
-                layout: { padding: { left: 20, right: 20, top: 20, bottom: 20 } }
-            }
-        });
+            const simStepInd = document.getElementById('sim-step-indicator');
+            const simInst = document.getElementById('sim-instruction');
+            const simHeader = document.getElementById('sim-table-header');
+            const simNorth = document.getElementById('sim-val-north');
+            const simSouth = document.getElementById('sim-val-south');
+            const simGrand = document.getElementById('sim-val-grand');
+            const simRowGT = document.getElementById('sim-row-grandtotal');
+            const btnNext6 = document.getElementById('btn-next-6');
 
-        const ctxStacked = document.getElementById('stackedChart').getContext('2d');
-        new Chart(ctxStacked, {
-            type: 'bar',
-            data: {
-                labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
-                datasets: [
-                    { label: 'Miền Bắc', data: [30, 32, 28, 25, 20, 15], backgroundColor: '#2dd4bf' },
-                    { label: 'Miền Trung', data: [20, 18, 22, 25, 30, 35], backgroundColor: '#60a5fa' },
-                    { label: 'Miền Nam', data: [50, 50, 50, 50, 50, 50], backgroundColor: '#fb923c' }
-                ]
-            },
-            options: {
-                ...commonTooltipConfig,
-                scales: {
-                    x: { stacked: true, ticks: { color: '#94a3b8' }, grid: { display: false } },
-                    y: { stacked: true, min: 0, max: 100, ticks: { callback: (value) => value + '%', color: '#94a3b8' }, grid: { color: 'rgba(51, 65, 85, 0.3)' } }
-                }
+            if (simStepInd) {
+                simStepInd.innerText = "Bước 1/3";
+                simStepInd.className = "text-xs font-black text-sky-400";
             }
-        });
+            if (simInst) simInst.innerHTML = `Nhấn vào tiêu đề cột <strong class="text-sky-400 underline">"Sum of Revenue"</strong> để mở trình tùy chọn phép tính và đổi sang <strong class="text-sky-400">Average</strong>.`;
+            if (simHeader) {
+                simHeader.innerText = "Sum of Revenue";
+                simHeader.className = "p-3 border border-slate-800 font-bold text-right cursor-pointer bg-sky-500/10 text-sky-300 hover:bg-sky-500/20 transition-all relative";
+                simHeader.innerHTML += `<div id="sim-spot-1" class="absolute -top-1 -right-1 h-3 w-3 bg-sky-500 rounded-full hotspot-pulse"></div>`;
+                simHeader.onclick = openSimStep;
+            }
+            if (simNorth) simNorth.innerText = "1,250,000";
+            if (simSouth) simSouth.innerText = "980,000";
+            if (simGrand) simGrand.innerText = "2,230,000";
+            if (simRowGT) simRowGT.classList.remove('hidden');
+            if (btnNext6) {
+                btnNext6.setAttribute('disabled', 'true');
+                btnNext6.className = "bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all";
+            }
 
-        const ctxScenario4Scatter = document.getElementById('scenario4ScatterChart').getContext('2d');
-        const scenario4Data = [
-            {x: 15, y: 12}, {x: 25, y: 22}, {x: 35, y: 34}, {x: 45, y: 48}, {x: 55, y: 62}, {x: 65, y: 80}, {x: 75, y: 92}, {x: 85, y: 110}, 
-            {x: 20, y: 18}, {x: 30, y: 28}, {x: 40, y: 42}, {x: 50, y: 55}, {x: 60, y: 72}, {x: 70, y: 85}, {x: 80, y: 102}, {x: 90, y: 115},
-            {x: 18, y: 15}, {x: 28, y: 24}, {x: 38, y: 38}, {x: 48, y: 50}, {x: 58, y: 68}, {x: 68, y: 82}, {x: 78, y: 98}, {x: 88, y: 112}
-        ];
-        new Chart(ctxScenario4Scatter, {
-            type: 'scatter',
-            data: {
-                datasets: [{
-                    label: 'Nhân viên hỗ trợ (Broker)',
-                    data: scenario4Data,
-                    backgroundColor: '#c084fc',
-                    borderColor: '#c084fc',
-                    pointRadius: 5,
-                    pointHoverRadius: 7
-                }]
-            },
-            options: {
-                ...commonTooltipConfig,
-                scales: {
-                    x: { 
-                        title: { display: true, text: 'Số phút hỗ trợ (X)', color: '#94a3b8', font: { size: 9 } },
-                        ticks: { color: '#94a3b8' }, 
-                        grid: { color: 'rgba(51, 65, 85, 0.3)' } 
-                    },
-                    y: { 
-                        title: { display: true, text: 'Phí môi giới mang lại (Y) - Triệu VNĐ', color: '#94a3b8', font: { size: 9 } },
-                        ticks: { color: '#94a3b8' }, 
-                        grid: { color: 'rgba(51, 65, 85, 0.3)' } 
-                    }
-                }
+            const chOpts = document.querySelectorAll('.challenge-opt');
+            chOpts.forEach((o, i) => {
+                o.className = "challenge-opt flex items-start gap-3 p-4 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-xl cursor-pointer transition-all";
+                const icon = o.querySelector('i');
+                if (icon) icon.className = "fa-regular fa-square text-lg text-slate-600";
+                o.onclick = function() { toggleChallengeOption(i); };
+            });
+
+            const challengeFeedback = document.getElementById('challenge-feedback');
+            const btnNext7 = document.getElementById('btn-next-7');
+            if (challengeFeedback) challengeFeedback.classList.add('hidden');
+            if (btnNext7) {
+                btnNext7.setAttribute('disabled', 'true');
+                btnNext7.className = "bg-slate-800 text-slate-500 px-6 py-2.5 rounded-xl font-bold text-xs cursor-not-allowed flex items-center gap-2 transition-all";
             }
-        });
+
+            const badgeIcon = document.getElementById('badge-icon');
+            const badgeName = document.getElementById('badge-name');
+            if (badgeIcon) {
+                badgeIcon.className = "h-8 w-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-500";
+            }
+            if (badgeName) {
+                badgeName.innerText = "Chưa mở khóa";
+                badgeName.className = "text-xs font-bold text-slate-400";
+            }
+
+            showScreen(1);
+        }
     </script>
 </body>
 </html>
